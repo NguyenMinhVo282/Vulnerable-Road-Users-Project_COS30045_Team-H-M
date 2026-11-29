@@ -1,0 +1,104 @@
+Road user,Counterparty,cases,bed_days,died
+Bus occupant,2- or 3- wheeled motor vehicle,1.0,1,0.0
+Bus occupant,"Car, pick-up truck or van",421.0,1376,5.0
+Bus occupant,Fixed or stationary object,150.0,802,0.0
+Bus occupant,Heavy transport vehicle or bus,132.0,988,1.0
+Bus occupant,Non-collision transport accident,1640.0,8282,10.0
+Bus occupant,Other and unspecified transport accidents,220.0,1497,1.0
+Bus occupant,Pedestrian or animal,23.0,90,1.0
+Bus occupant,Train,15.0,25,0.0
+Car driver,2- or 3- wheeled motor vehicle,262.0,916,0.0
+Car driver,"Car, pick-up truck or van",73930.0,263443,233.0
+Car driver,Fixed or stationary object,32994.0,202999,262.0
+Car driver,Heavy transport vehicle or bus,5924.0,37414,82.0
+Car driver,Non-collision transport accident,19571.0,96774,77.0
+Car driver,Other and unspecified transport accidents,1620.0,7716,8.0
+Car driver,Other non-motor vehicle,219.0,1324,3.0
+Car driver,Pedal cycle,57.0,169,0.0
+Car driver,Pedestrian or animal,1045.0,4134,2.0
+Car driver,Train,111.0,828,3.0
+Car passenger,2- or 3- wheeled motor vehicle,72.0,263,1.0
+Car passenger,"Car, pick-up truck or van",27673.0,112460,135.0
+Car passenger,Fixed or stationary object,11236.0,67337,88.0
+Car passenger,Heavy transport vehicle or bus,1989.0,12468,33.0
+Car passenger,Non-collision transport accident,11146.0,55473,72.0
+Car passenger,Other and unspecified transport accidents,841.0,4096,5.0
+Car passenger,Other non-motor vehicle,73.0,297,0.0
+Car passenger,Pedal cycle,12.0,34,0.0
+Car passenger,Pedestrian or animal,490.0,2544,2.0
+Car passenger,Train,45.0,1015,0.0
+Car unknown position,2- or 3- wheeled motor vehicle,3.0,48,0.0
+Car unknown position,"Car, pick-up truck or van",1355.0,8883,10.0
+Car unknown position,Fixed or stationary object,354.0,4835,2.0
+Car unknown position,Heavy transport vehicle or bus,89.0,1378,1.0
+Car unknown position,Non-collision transport accident,740.0,4446,6.0
+Car unknown position,Other and unspecified transport accidents,6288.0,37137,25.0
+Car unknown position,Other non-motor vehicle,6.0,41,0.0
+Car unknown position,Pedal cycle,3.0,3,0.0
+Car unknown position,Pedestrian or animal,38.0,237,0.0
+Car unknown position,Train,4.0,64,0.0
+Heavy transport driver,2- or 3- wheeled motor vehicle,5.0,29,0.0
+Heavy transport driver,"Car, pick-up truck or van",679.0,3006,2.0
+Heavy transport driver,Fixed or stationary object,671.0,5172,3.0
+Heavy transport driver,Heavy transport vehicle or bus,673.0,5368,3.0
+Heavy transport driver,Non-collision transport accident,2515.0,12965,8.0
+Heavy transport driver,Other and unspecified transport accidents,36.0,207,0.0
+Heavy transport driver,Other non-motor vehicle,8.0,54,0.0
+Heavy transport driver,Pedal cycle,1.0,2,0.0
+Heavy transport driver,Pedestrian or animal,28.0,229,0.0
+Heavy transport driver,Train,14.0,24,0.0
+Heavy transport passenger,2- or 3- wheeled motor vehicle,1.0,48,0.0
+Heavy transport passenger,"Car, pick-up truck or van",79.0,312,0.0
+Heavy transport passenger,Fixed or stationary object,65.0,456,0.0
+Heavy transport passenger,Heavy transport vehicle or bus,79.0,486,0.0
+Heavy transport passenger,Non-collision transport accident,320.0,1827,1.0
+Heavy transport passenger,Other and unspecified transport accidents,5.0,6,0.0
+Heavy transport passenger,Other non-motor vehicle,1.0,7,0.0
+Heavy transport passenger,Pedestrian or animal,3.0,3,0.0
+Heavy transport passenger,Train,1.0,9,0.0
+Heavy transport unknown position,"Car, pick-up truck or van",11.0,219,1.0
+Heavy transport unknown position,Fixed or stationary object,7.0,66,0.0
+Heavy transport unknown position,Heavy transport vehicle or bus,18.0,52,0.0
+Heavy transport unknown position,Non-collision transport accident,185.0,944,1.0
+Heavy transport unknown position,Other and unspecified transport accidents,216.0,1679,1.0
+Heavy transport unknown position,Other non-motor vehicle,1.0,1,0.0
+Heavy transport unknown position,Pedal cycle,1.0,3,0.0
+Heavy transport unknown position,Pedestrian or animal,8.0,32,0.0
+Motorcyclist,2- or 3- wheeled motor vehicle,1793.0,9089,3.0
+Motorcyclist,"Car, pick-up truck or van",23871.0,187615,147.0
+Motorcyclist,Fixed or stationary object,8747.0,71431,71.0
+Motorcyclist,Heavy transport vehicle or bus,931.0,13253,12.0
+Motorcyclist,Non-collision transport accident,37983.0,143893,49.0
+Motorcyclist,Other and unspecified transport accidents,16939.0,66226,29.0
+Motorcyclist,Other non-motor vehicle,113.0,621,0.0
+Motorcyclist,Pedal cycle,121.0,864,1.0
+Motorcyclist,Pedestrian or animal,2135.0,11047,8.0
+Motorcyclist,Train,9.0,63,0.0
+Pedal cyclist,2- or 3- wheeled motor vehicle,163.0,766,1.0
+Pedal cyclist,"Car, pick-up truck or van",16187.0,65428,63.0
+Pedal cyclist,Fixed or stationary object,4212.0,14663,5.0
+Pedal cyclist,Heavy transport vehicle or bus,640.0,6021,14.0
+Pedal cyclist,Non-collision transport accident,33446.0,83893,25.0
+Pedal cyclist,Other and unspecified transport accidents,16278.0,36794,8.0
+Pedal cyclist,Other non-motor vehicle,97.0,241,0.0
+Pedal cyclist,Pedal cycle,3643.0,11255,4.0
+Pedal cyclist,Pedestrian or animal,804.0,3250,4.0
+Pedal cyclist,Train,16.0,190,0.0
+Pedestrian,2- or 3- wheeled motor vehicle,586.0,5727,8.0
+Pedestrian,"Car, pick-up truck or van",25520.0,221424,464.0
+Pedestrian,Heavy transport vehicle or bus,1242.0,20969,57.0
+Pedestrian,Other and unspecified transport accidents,811.0,6165,6.0
+Pedestrian,Other non-motor vehicle,120.0,1149,4.0
+Pedestrian,Pedal cycle,541.0,2825,5.0
+Pedestrian,Pedestrian or animal,145.0,1083,3.0
+Pedestrian,Train,128.0,2838,14.0
+Pick-up truck or van occupant,2- or 3- wheeled motor vehicle,3.0,7,0.0
+Pick-up truck or van occupant,"Car, pick-up truck or van",927.0,4514,3.0
+Pick-up truck or van occupant,Fixed or stationary object,564.0,3966,4.0
+Pick-up truck or van occupant,Heavy transport vehicle or bus,250.0,1989,4.0
+Pick-up truck or van occupant,Non-collision transport accident,1053.0,5992,3.0
+Pick-up truck or van occupant,Other and unspecified transport accidents,161.0,818,1.0
+Pick-up truck or van occupant,Other non-motor vehicle,5.0,25,0.0
+Pick-up truck or van occupant,Pedal cycle,1.0,1,0.0
+Pick-up truck or van occupant,Pedestrian or animal,33.0,124,0.0
+Pick-up truck or van occupant,Train,5.0,19,0.0

@@ -1,0 +1,45 @@
+Road user,ABS remoteness area,cases,bed_days,died
+Bus occupant,Major Cities,2024.0,9968,11.0
+Bus occupant,Missing,117.0,444,2.0
+Bus occupant,Regional,419.0,2433,5.0
+Bus occupant,Remote,42.0,216,0.0
+Car driver,Major Cities,88179.0,344419,338.0
+Car driver,Missing,2225.0,10997,21.0
+Car driver,Regional,41728.0,239463,295.0
+Car driver,Remote,3601.0,20838,16.0
+Car passenger,Major Cities,32577.0,139163,180.0
+Car passenger,Missing,2131.0,11553,15.0
+Car passenger,Regional,16154.0,90275,119.0
+Car passenger,Remote,2715.0,14996,22.0
+Car unknown position,Major Cities,5135.0,30576,23.0
+Car unknown position,Missing,191.0,1351,6.0
+Car unknown position,Regional,3029.0,22275,12.0
+Car unknown position,Remote,525.0,2870,3.0
+Heavy transport driver,Major Cities,2075.0,11597,5.0
+Heavy transport driver,Missing,53.0,355,1.0
+Heavy transport driver,Regional,2320.0,14199,8.0
+Heavy transport driver,Remote,182.0,905,2.0
+Heavy transport passenger,Major Cities,296.0,1799,0.0
+Heavy transport passenger,Missing,16.0,116,0.0
+Heavy transport passenger,Regional,225.0,1044,1.0
+Heavy transport passenger,Remote,17.0,195,0.0
+Heavy transport unknown position,Major Cities,217.0,1709,2.0
+Heavy transport unknown position,Missing,7.0,63,0.0
+Heavy transport unknown position,Regional,197.0,1132,1.0
+Heavy transport unknown position,Remote,26.0,92,0.0
+Motorcyclist,Major Cities,57709.0,322368,202.0
+Motorcyclist,Missing,1478.0,7583,14.0
+Motorcyclist,Regional,30216.0,159583,98.0
+Motorcyclist,Remote,3239.0,14568,6.0
+Pedal cyclist,Major Cities,57535.0,164517,85.0
+Pedal cyclist,Missing,1541.0,4211,3.0
+Pedal cyclist,Regional,15361.0,50901,34.0
+Pedal cyclist,Remote,1049.0,2872,2.0
+Pedestrian,Major Cities,21854.0,198985,420.0
+Pedestrian,Missing,981.0,7447,38.0
+Pedestrian,Regional,5402.0,48506,94.0
+Pedestrian,Remote,856.0,7242,9.0
+Pick-up truck or van occupant,Major Cities,1476.0,8189,6.0
+Pick-up truck or van occupant,Missing,94.0,641,0.0
+Pick-up truck or van occupant,Regional,1260.0,7580,9.0
+Pick-up truck or van occupant,Remote,172.0,1045,0.0

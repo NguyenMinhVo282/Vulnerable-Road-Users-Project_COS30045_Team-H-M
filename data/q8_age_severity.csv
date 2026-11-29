@@ -1,0 +1,77 @@
+Road user,Age group,cases,bed_days,died
+Bus occupant,0-7,39.0,79,0.0
+Bus occupant,17-25,219.0,685,1.0
+Bus occupant,26-39,303.0,1024,0.0
+Bus occupant,40-64,778.0,3131,4.0
+Bus occupant,65-74,399.0,2514,3.0
+Bus occupant,75+,742.0,5435,10.0
+Bus occupant,8-16,122.0,193,0.0
+Car driver,0-7,44.0,184,0.0
+Car driver,17-25,33409.0,119150,112.0
+Car driver,26-39,35352.0,130579,97.0
+Car driver,40-64,42526.0,188657,145.0
+Car driver,65-74,11293.0,69923,74.0
+Car driver,75+,12449.0,104512,239.0
+Car driver,8-16,660.0,2712,3.0
+Car passenger,0-7,3445.0,13527,22.0
+Car passenger,17-25,14878.0,63762,68.0
+Car passenger,26-39,9728.0,41723,35.0
+Car passenger,40-64,10429.0,49232,34.0
+Car passenger,65-74,3796.0,24878,28.0
+Car passenger,75+,4678.0,38776,112.0
+Car passenger,8-16,6623.0,24089,37.0
+Car unknown position,0-7,155.0,782,2.0
+Car unknown position,17-25,2112.0,10304,9.0
+Car unknown position,26-39,2326.0,9789,14.0
+Car unknown position,40-64,2665.0,15687,5.0
+Car unknown position,65-74,643.0,8123,3.0
+Car unknown position,75+,669.0,11655,7.0
+Car unknown position,8-16,310.0,732,4.0
+Heavy transport driver,17-25,359.0,1469,2.0
+Heavy transport driver,26-39,1209.0,6072,3.0
+Heavy transport driver,40-64,2751.0,17526,10.0
+Heavy transport driver,65-74,270.0,1610,0.0
+Heavy transport driver,75+,39.0,375,1.0
+Heavy transport driver,8-16,2.0,4,0.0
+Heavy transport passenger,0-7,14.0,29,0.0
+Heavy transport passenger,17-25,113.0,513,0.0
+Heavy transport passenger,26-39,128.0,558,0.0
+Heavy transport passenger,40-64,197.0,1364,0.0
+Heavy transport passenger,65-74,41.0,360,1.0
+Heavy transport passenger,75+,27.0,187,0.0
+Heavy transport passenger,8-16,34.0,143,0.0
+Heavy transport unknown position,0-7,1.0,1,0.0
+Heavy transport unknown position,17-25,44.0,198,0.0
+Heavy transport unknown position,26-39,96.0,433,0.0
+Heavy transport unknown position,40-64,260.0,2129,3.0
+Heavy transport unknown position,65-74,35.0,144,0.0
+Heavy transport unknown position,75+,4.0,83,0.0
+Heavy transport unknown position,8-16,7.0,8,0.0
+Motorcyclist,0-7,382.0,923,0.0
+Motorcyclist,17-25,23066.0,99270,61.0
+Motorcyclist,26-39,26396.0,133743,84.0
+Motorcyclist,40-64,33610.0,216043,131.0
+Motorcyclist,65-74,3124.0,27854,24.0
+Motorcyclist,75+,900.0,10540,15.0
+Motorcyclist,8-16,5164.0,15729,5.0
+Pedal cyclist,0-7,2299.0,3665,2.0
+Pedal cyclist,17-25,8135.0,17618,8.0
+Pedal cyclist,26-39,16748.0,39260,13.0
+Pedal cyclist,40-64,30419.0,100618,55.0
+Pedal cyclist,65-74,5137.0,28028,22.0
+Pedal cyclist,75+,1802.0,12815,18.0
+Pedal cyclist,8-16,10946.0,20497,6.0
+Pedestrian,0-7,1470.0,5982,20.0
+Pedestrian,17-25,4871.0,30082,64.0
+Pedestrian,26-39,5390.0,39379,52.0
+Pedestrian,40-64,7424.0,75678,117.0
+Pedestrian,65-74,2847.0,37612,75.0
+Pedestrian,75+,3870.0,58635,214.0
+Pedestrian,8-16,3221.0,14812,19.0
+Pick-up truck or van occupant,0-7,35.0,68,0.0
+Pick-up truck or van occupant,17-25,801.0,3991,4.0
+Pick-up truck or van occupant,26-39,737.0,4381,1.0
+Pick-up truck or van occupant,40-64,1033.0,6179,8.0
+Pick-up truck or van occupant,65-74,195.0,1560,1.0
+Pick-up truck or van occupant,75+,100.0,914,0.0
+Pick-up truck or van occupant,8-16,101.0,362,1.0
