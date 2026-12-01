@@ -39,7 +39,7 @@
         });
       });
       const val = d => st.metric === "share" ? d.share : d.cases;
-      const color = d3.scaleSequential([0, d3.max(cells, val)], VRU.seqInterp);
+      const color = d3.scaleSequential([0, d3.max(cells, val)], VRU.hotInterp);
 
       // key
       const key = d3.select("#heat-key").html("");

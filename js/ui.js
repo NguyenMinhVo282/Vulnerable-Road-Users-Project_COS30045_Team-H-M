@@ -57,7 +57,9 @@
       .attr("aria-pressed", d => String(!hidden.has(d.key)))
       .attr("title", "Click to show / hide")
       .on("click", (e, d) => onToggle(d.key))
-      .call(b => b.select("i").style("background", d => d.color))
+      .call(b => b.select("i").attr("class", d => VRU.GROUP_ICON && VRU.GROUP_ICON[d.key] ? "lg-ico" : null)
+        .style("background", d => VRU.GROUP_ICON && VRU.GROUP_ICON[d.key] ? null : d.color).style("color", d => d.color)
+        .html(d => VRU.GROUP_ICON && VRU.GROUP_ICON[d.key] ? VRU.groupIcon(d.key) : ""))
       .call(b => b.select("span").text(d => d.label));
   };
 

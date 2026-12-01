@@ -55,7 +55,7 @@
 
     function focus(k) { g.style("opacity", it => !k || it.d.key === k ? 1 : 0.12); lg.classed("on", d => d.key === k); }
     const lg = d3.select(legendEl).selectAll("button").data(raw).join("button").attr("type", "button")
-      .html(d => `<i style="background:${d.color}"></i><b>${d.n}</b><span>${d.label}</span>`)
+      .html(d => `<i class="lg-ico" style="color:${d.color}">${VRU.groupIcon(d.key)}</i><b>${d.n}</b><span>${d.label}</span>`)
       .on("mouseenter focus", (e, d) => focus(d.key)).on("mouseleave blur", () => focus(null));
     d3.select(legendEl).append("p").attr("class", "ward-total").html(`<b>${total}</b> beds, every day, for 11 years`);
   };

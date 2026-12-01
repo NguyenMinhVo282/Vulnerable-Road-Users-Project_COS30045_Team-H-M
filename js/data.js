@@ -25,6 +25,10 @@ window.VRU = window.VRU || {};
     div: ["#9fb3d1", "#1c2740", "#ff6f61"]                                 // decrease · zero · increase
   };
   VRU.seqInterp = d3.interpolateRgbBasis(VRU.PALETTE.seq);
+  // magnitude maps (heatmap, choropleth): cold = low share, hot = high share. Blue→yellow→red avoids
+  // the red/green axis so it stays readable with colour-vision deficiency. Group colours never appear in them.
+  VRU.PALETTE.hot = ["#1d3a7a", "#2f6fbf", "#8fc1e3", "#f3e6a2", "#f6a04d", "#e0482f", "#a5191b"];
+  VRU.hotInterp = d3.interpolateRgbBasis(VRU.PALETTE.hot);
   VRU.divInterp = d3.piecewise(d3.interpolateRgb, VRU.PALETTE.div);
   VRU.groupByKey = Object.fromEntries(VRU.GROUPS.map(g => [g.key, g]));
   VRU.AGES = ["0-7", "8-16", "17-25", "26-39", "40-64", "65-74", "75+"];

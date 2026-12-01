@@ -21,7 +21,7 @@
     // controls
     d3.select("#ex-user").selectAll("button").data(groups).join("button").attr("type", "button").attr("class", "ex-user")
       .attr("role", "radio").style("--c", d => d.color)
-      .html(d => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[d.key]}</svg><span>${d.short}</span>`)
+      .html(d => `${VRU.groupIcon(d.key)}<span>${d.short}</span>`)
       .on("click", (e, d) => { st.user = d.key; update(); });
     d3.select("#ex-age").selectAll("button").data(VRU.AGES).join("button").attr("type", "button").attr("class", "ex-chip").attr("role", "radio")
       .text(d => d).on("click", (e, d) => { st.age = d; update(); });
