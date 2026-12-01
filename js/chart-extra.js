@@ -20,16 +20,18 @@
     const svg = d3.select(el).append("svg").attr("viewBox", "0 0 240 240").attr("role", "img")
       .attr("aria-label", "Waffle chart: of every 100 people hospitalised after a road crash, " + items.map(d => `${d.base} are ${d.label.toLowerCase()}`).join(", "));
     const s = 24;
-    const rects = svg.selectAll("rect").data(cells).join("rect")
-      .attr("x", (d, i) => (i % 10) * s + 2).attr("y", (d, i) => Math.floor(i / 10) * s + 2)
-      .attr("width", s - 4).attr("height", s - 4).attr("rx", 4)
-      .attr("fill", "rgba(255,255,255,.08)")
+    // Isotype (Neurath): one pictogram = one person in every hundred admitted
+    const rects = svg.selectAll("g.iso").data(cells).join("g").attr("class", "iso")
+      .attr("transform", (d, i) => `translate(${(i % 10) * s + 1},${Math.floor(i / 10) * s + 1}) scale(0.92)`)
+      .html(d => `<rect width="24" height="24" fill="transparent"/>${VRU.ICONS[VRU.GROUP_ICON[d.key]]}`)
+      .attr("fill", "none").attr("stroke-width", 1.8).attr("stroke-linecap", "round").attr("stroke-linejoin", "round")
+      .attr("stroke", "rgba(255,255,255,.12)")
       .on("mousemove", (e, d) => VRU.tooltip.show(`<h5>${d.label}</h5>${VRU.ttRow("Per 100 admissions", d.base)}${VRU.ttRow("Exact share", f2(d.n) + "%")}`, e))
       .on("mouseenter", (e, d) => rects.attr("opacity", c => c.key === d.key ? 1 : 0.25))
       .on("mouseleave", () => { rects.attr("opacity", 1); VRU.tooltip.hide(); });
-    rects.transition().delay((d, i) => VRU.reduceMotion ? 0 : 600 + i * 18).duration(dur(300)).attr("fill", d => d.color);
+    rects.transition().delay((d, i) => VRU.reduceMotion ? 0 : 600 + i * 18).duration(dur(300)).attr("stroke", d => d.color);
     const lg = d3.select(el.parentNode).select(".waffle-legend");
-    lg.selectAll("span").data(items).join("span").html(d => `<i style="background:${d.color}"></i><b>${d.base}</b> ${d.label}`);
+    lg.selectAll("span").data(items).join("span").html(d => `<span class="lg-ico" style="color:${d.color}">${VRU.groupIcon(d.key)}</span><b>${d.base}</b> ${d.label}`);
   };
 
   /* ======================= 2. SEASONAL RADIAL ======================= */
@@ -96,48 +98,68 @@
 
   /* ======================= 3. STATE TILE MAP ======================= */
   VRU.stateMap = function (mapEl, detailEl) {
-    const st = { metric: "vruShare", state: "NSW" };
+    const st = { metric: "vruRate", state: "NSW" };
     const M = {
+      vruRate: { label: "VRU admissions per 100,000 residents per year (2011–2021 average)", fmt: v => f1(v) },
       vruShare: { label: "VRU share of admissions", fmt: v => f1(v) + "%" },
       vruGrowth: { label: "VRU admissions growth, 2011→2021", fmt: v => (v > 0 ? "+" : "") + f1(v) + "%" },
       avg: { label: "Average stay (bed days per case)", fmt: v => f2(v) + " d" }
     };
-    const msvg = d3.select(mapEl).append("svg").attr("role", "img").attr("aria-label", "Schematic tile map of Australian states and territories");
+    const msvg = d3.select(mapEl).append("svg").attr("role", "img").attr("aria-label", "Choropleth map of Australian states and territories");
     const dsvg = d3.select(detailEl).append("svg").attr("role", "img");
     const SER = [
       { key: "Car occupants", color: "#7b8eac" }, { key: "Motorcyclist", color: "#c38bf2" },
       { key: "Pedal cyclist", color: "#f6c343" }, { key: "Pedestrian", color: "#ff6f61" }];
 
     function drawMap() {
-      const W = Math.min(width(mapEl, 280), 460), s = W / 4.3, H = s * 4.2;
-      msvg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
+      // Choropleth on ABS ASGS 2021 state boundaries, equal-area conic projection (preserves area for Australia).
+      const W = width(mapEl, 300), H = Math.round(W * 0.86);
+      msvg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).attr("aria-label", `Choropleth map of Australian states: ${M[st.metric].label}`);
+      const stats = Object.fromEntries(VRU.stateStats.map(d => [d.key, d]));
       const vals = VRU.stateStats.map(d => d[st.metric]);
       const amax = d3.max(vals, Math.abs);
-      // growth: diverging, red = more VRU admissions (worse), blue = fewer
       const colorOf = st.metric === "vruGrowth"
         ? d3.scaleDiverging([-amax, 0, amax], VRU.divInterp)
-        : d3.scaleSequential(d3.extent(vals), VRU.seqInterp);
-      const tiles = msvg.selectAll("g.tile").data(VRU.stateStats, d => d.key).join(en => {
-        const t = en.append("g").attr("class", "tile").attr("tabindex", 0);
-        t.append("rect").attr("rx", 10);
-        t.append("text").attr("class", "tile-code").attr("text-anchor", "middle");
-        t.append("text").attr("class", "tile-val").attr("text-anchor", "middle");
-        return t;
-      });
-      tiles.attr("transform", d => `translate(${d.col * s + 6},${d.row * s + 6})`)
-        .attr("aria-label", d => `${d.name}: ${M[st.metric].label} ${M[st.metric].fmt(d[st.metric])}`)
-        .on("click", (e, d) => { st.state = d.key; drawMap(); drawDetail(); })
-        .on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); st.state = d.key; drawMap(); drawDetail(); } })
-        .on("mousemove", (e, d) => VRU.tooltip.show(`<h5>${d.name}</h5>` + VRU.ttRow("Admissions", fInt(d.total)) + VRU.ttRow("VRU share", f1(d.vruShare) + "%") +
-          VRU.ttRow("VRU growth 2011→21", M.vruGrowth.fmt(d.vruGrowth)) + VRU.ttRow("Average stay", f2(d.avg) + " d") + `<div class="muted" style="margin-top:6px">Click to see its trend</div>`, e))
-        .on("mouseleave", () => VRU.tooltip.hide());
-      tiles.select("rect").attr("width", s - 8).attr("height", s - 8)
-        .attr("stroke", d => d.key === st.state ? "#7dd3fc" : "#0b1426").attr("stroke-width", d => d.key === st.state ? 3 : 1.5)
-        .transition().duration(dur(500)).attr("fill", d => colorOf(d[st.metric]));
-      const light = d => d3.hsl(colorOf(d[st.metric])).l > 0.62;
-      tiles.select(".tile-code").attr("x", (s - 8) / 2).attr("y", (s - 8) / 2 - 2).text(d => d.key).attr("fill", d => light(d) ? "#141a28" : "#eaf0fa");
-      tiles.select(".tile-val").attr("x", (s - 8) / 2).attr("y", (s - 8) / 2 + 16).text(d => M[st.metric].fmt(d[st.metric])).attr("fill", d => light(d) ? "#141a28" : "#eaf0fa");
-      d3.select("#map-caption").text(M[st.metric].label + " · schematic tile map, not to scale");
+        : d3.scaleSequential(d3.extent(vals), VRU.hotInterp);
+      const proj = d3.geoConicEqualArea().parallels([-18, -36]).rotate([-134, 0]).fitExtent([[8, 8], [W - 8, H - 40]], VRU.geo);
+      const path = d3.geoPath(proj);
+      const sel = (e, d) => { st.state = d.properties.key; drawMap(); drawDetail(); };
+      const tip = (e, f) => { const d = stats[f.properties.key]; VRU.tooltip.show(`<h5>${d.name}</h5>` + VRU.ttRow("VRU admissions per 100k / yr", f1(d.vruRate)) + VRU.ttRow("All admissions per 100k / yr", f1(d.allRate)) +
+        VRU.ttRow("VRU share", f1(d.vruShare) + "%") + VRU.ttRow("VRU growth 2011→21", M.vruGrowth.fmt(d.vruGrowth)) + VRU.ttRow("Average stay", f2(d.avg) + " d") + VRU.ttRow("Population (Jun 2021)", fInt(d.pop2021)) + `<div class="muted" style="margin-top:6px">Click to see its trend</div>`, e); };
+      msvg.selectAll("path.st").data(VRU.geo.features, f => f.properties.key).join("path").attr("class", "st").attr("tabindex", 0)
+        .attr("d", path).attr("stroke", f => f.properties.key === st.state ? "#7dd3fc" : "#0b1426").attr("stroke-width", f => f.properties.key === st.state ? 2.5 : 0.8)
+        .attr("aria-label", f => `${stats[f.properties.key].name}: ${M[st.metric].label} ${M[st.metric].fmt(stats[f.properties.key][st.metric])}`)
+        .on("click", sel).on("keydown", (e, d) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sel(e, d); } })
+        .on("mousemove", tip).on("mouseleave", () => VRU.tooltip.hide())
+        .transition().duration(dur(500)).attr("fill", f => colorOf(stats[f.properties.key][st.metric]));
+      msvg.selectAll("path.st").filter(f => f.properties.key === st.state).raise();
+      const big = VRU.geo.features.filter(f => !["ACT"].includes(f.properties.key));
+      const lbl = msvg.selectAll("g.lbl").data(big, f => f.properties.key).join(en => { const g = en.append("g").attr("class", "lbl"); g.append("text").attr("class", "tile-code"); g.append("text").attr("class", "tile-val"); return g; })
+        .attr("transform", f => { const c = path.centroid(f); const nudge = { Vic: [0, 4], Tas: [0, 2], NSW: [6, 0] }[f.properties.key] || [0, 0]; return `translate(${c[0] + nudge[0]},${c[1] + nudge[1]})`; });
+      const ink = f => d3.hsl(colorOf(stats[f.properties.key][st.metric])).l > 0.6 ? "#141a28" : "#eaf0fa";
+      lbl.select(".tile-code").attr("text-anchor", "middle").attr("y", -4).attr("fill", ink).text(f => f.properties.key);
+      lbl.select(".tile-val").attr("text-anchor", "middle").attr("y", 10).attr("fill", ink).text(f => M[st.metric].fmt(stats[f.properties.key][st.metric]));
+      // ACT is too small to label in place: leader line to a callout
+      const act = VRU.geo.features.find(f => f.properties.key === "ACT"), ac = path.centroid(act);
+      const callout = msvg.selectAll("g.act").data([act]).join(en => { const g = en.append("g").attr("class", "act"); g.append("line"); g.append("rect").attr("rx", 6); g.append("text").attr("class", "tile-code"); g.append("text").attr("class", "tile-val"); return g; });
+      const bx = Math.min(W - 70, ac[0] + 44), by = ac[1] - 6;
+      callout.select("line").attr("x1", ac[0]).attr("y1", ac[1]).attr("x2", bx).attr("y2", by).attr("stroke", "#94a3b8");
+      callout.select("rect").attr("x", bx).attr("y", by - 14).attr("width", 62).attr("height", 30).attr("fill", colorOf(stats.ACT[st.metric])).attr("stroke", st.state === "ACT" ? "#7dd3fc" : "#0b1426")
+        .style("cursor", "pointer").on("click", e => sel(e, act)).on("mousemove", e => tip(e, act)).on("mouseleave", () => VRU.tooltip.hide());
+      callout.select(".tile-code").attr("x", bx + 31).attr("y", by - 2).attr("text-anchor", "middle").attr("fill", ink(act)).text("ACT");
+      callout.select(".tile-val").attr("x", bx + 31).attr("y", by + 11).attr("text-anchor", "middle").attr("fill", ink(act)).text(M[st.metric].fmt(stats.ACT[st.metric]));
+      // colour legend
+      const lw = Math.min(220, W * 0.55), lx = 10, ly = H - 22;
+      const defs = msvg.selectAll("defs").data([0]).join("defs");
+      const grad = defs.selectAll("linearGradient").data([0]).join("linearGradient").attr("id", "choro-grad");
+      grad.selectAll("stop").data(d3.range(0, 1.001, 0.1)).join("stop").attr("offset", t => t * 100 + "%")
+        .attr("stop-color", t => colorOf(colorOf.domain()[0] + t * (colorOf.domain()[colorOf.domain().length - 1] - colorOf.domain()[0])));
+      const lg = msvg.selectAll("g.leg").data([0]).join(en => { const g = en.append("g").attr("class", "leg"); g.append("rect"); g.append("text").attr("class", "lo"); g.append("text").attr("class", "hi"); return g; });
+      lg.select("rect").attr("x", lx).attr("y", ly).attr("width", lw).attr("height", 8).attr("rx", 4).attr("fill", "url(#choro-grad)");
+      const dm = colorOf.domain();
+      lg.select(".lo").attr("class", "lo axis-title").attr("x", lx).attr("y", ly + 20).text((st.metric === "vruGrowth" ? "" : "Low (cold) ") + M[st.metric].fmt(dm[0]));
+      lg.select(".hi").attr("class", "hi axis-title").attr("x", lx + lw).attr("y", ly + 20).attr("text-anchor", "end").text(M[st.metric].fmt(dm[dm.length - 1]) + (st.metric === "vruGrowth" ? "" : " High (hot)"));
+      d3.select("#map-caption").text(M[st.metric].label + " · ABS ASGS 2021 boundaries, equal-area projection");
     }
     function drawDetail() {
       const S = VRU.STATES.find(d => d.key === st.state);
@@ -349,7 +371,7 @@
       table.append("thead").append("tr").selectAll("th").data([{ l: "Priority" }, { l: "Road user" }, ...COLS, { l: "Mean rank" }]).join("th").attr("title", d => d.why || null).text(d => d.l);
       const tr = table.append("tbody").selectAll("tr").data(rows).join("tr").attr("class", d => d.place === 1 ? "top" : null);
       tr.append("td").attr("class", "rank").text(d => (d.tie ? "=" : "#") + d.place);
-      tr.append("td").html(d => `<span class="sw" style="background:${d.color}"></span>${d.label}`);
+      tr.append("td").html(d => `<span class="lg-ico" style="color:${d.color}">${VRU.groupIcon(d.key)}</span>${d.label}`);
       COLS.forEach(c => {
         tr.append("td").attr("class", "barcell").html(d => {
           const [lo, hi] = ext[c.k], p = hi === lo ? 1 : (d[c.k] - Math.min(0, lo)) / (hi - Math.min(0, lo));

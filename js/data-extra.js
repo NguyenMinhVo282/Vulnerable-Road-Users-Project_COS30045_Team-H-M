@@ -31,13 +31,17 @@
     : ru.startsWith("Car driver") ? "Car occupants" : "Other";
 
   VRU.loadExtra = async function () {
-    const [q4, q5, q6, q7] = await Promise.all([
+    const [q4, q5, q6, q7, q9, geo] = await Promise.all([
       d3.csv("data/q4_counterparty.csv", d3.autoType),
       d3.csv("data/q5_remoteness.csv", d3.autoType),
       d3.csv("data/q6_month.csv", d3.autoType),
-      d3.csv("data/q7_state.csv", d3.autoType)
+      d3.csv("data/q7_state.csv", d3.autoType),
+      d3.csv("data/q9_state_population.csv", d3.autoType),
+      d3.json("data/geo/aus_states.geojson")
     ]);
-    Object.assign(VRU.raw, { q4, q5, q6, q7 });
+    Object.assign(VRU.raw, { q4, q5, q6, q7, q9 });
+    VRU.geo = geo;
+    const pop = (s, y) => (q9.find(d => d.state === s && d.year === y) || {}).erp_june;
 
     // mechanism: group -> counterparty
     VRU.mech = Array.from(d3.rollup(q4, v => ({ cases: d3.sum(v, d => d.cases), beds: d3.sum(v, d => d.bed_days), died: d3.sum(v, d => d.died) }),
@@ -67,9 +71,14 @@
         vruShare: (by("Pedestrian") + by("Pedal cyclist") + by("Motorcyclist")) / tot * 100,
         cycShare: by("Pedal cyclist") / tot * 100,
         vruGrowth: (yr("VRU", 2021) / yr("VRU", 2011) - 1) * 100,
-        avg: d3.sum(rows, r => r.beds) / tot
+        avg: d3.sum(rows, r => r.beds) / tot,
+        // annual VRU admissions per 100,000 residents, averaged over 2011–2021 (sum of cases ÷ sum of June ERP)
+        vruRate: d3.sum(rows.filter(r => ["Pedestrian", "Pedal cyclist", "Motorcyclist"].includes(r.group)), r => r.cases) / d3.sum(VRU.YEARS, y => pop(s.key, y)) * 1e5,
+        allRate: tot / d3.sum(VRU.YEARS, y => pop(s.key, y)) * 1e5,
+        pop2021: pop(s.key, 2021)
       };
     });
+    VRU.popGrowth = (pop("AUS", 2021) / pop("AUS", 2011) - 1) * 100;
 
     extraStats();
   };
@@ -91,6 +100,10 @@
     s.drvCityFatal = R("Car driver", "Major Cities").fatal; s.drvRegFatal = R("Car driver", "Regional").fatal;
 
     s.minutesPer = 11 * 365.25 * 24 * 60 / s.totalCases;
+    s.popGrowth = VRU.popGrowth;
+    s.rateHigh = d3.greatest(VRU.stateStats, d => d.vruRate); s.rateLow = d3.least(VRU.stateStats, d => d.vruRate);
+    s.rateRatio = s.rateHigh.vruRate / s.rateLow.vruRate;
+    VRU.text.popGrowthTxt = "+" + d3.format(".1f")(s.popGrowth) + "%";
     const topVru = d3.greatest(VRU.stateStats, d => d.vruShare), lowVru = d3.least(VRU.stateStats, d => d.vruShare);
     Object.assign(s, { topVruState: topVru, lowVruState: lowVru });
 
@@ -131,6 +144,7 @@
     });
     if (VRU.raw.q8) { const s8 = d3.sum(VRU.raw.q8, d => d.cases); rows.push(["Age-severity (Q8) total equals Q3", VRU.fmt.int(s8), s8 === t]); }
     const months = new Set(VRU.raw.q6.map(d => d.Month)).size, states = new Set(VRU.raw.q7.map(d => d.state)).size;
+    rows.push(["Population (ABS ERP) covers every state and year", `${VRU.raw.q9.length} state-years`, VRU.raw.q9.length === 9 * 11]);
     rows.push(["Full month and state coverage", `${months} months · ${states} states & territories`, months === 12 && states === 8]);
     return rows;
   };
