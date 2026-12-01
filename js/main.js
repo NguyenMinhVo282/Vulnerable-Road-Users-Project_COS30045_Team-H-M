@@ -29,6 +29,7 @@
 
   VRU.text.bedsPerDay = d3.format(",.0f")(VRU.bedsPerDay());
   VRU.bindText();
+  VRU.initContextDrawer();
   dispatchEvent(new Event("vru:ready"));
   VRU.initTilt();
   VRU.initParallax();
@@ -37,6 +38,7 @@
   /* ---------- lazy chart builders ---------- */
   const builders = {
     overview() {
+      VRU.buildTakeaways("overview");
       VRU.heroBackground();
       VRU.countUp();
       VRU.waffle(document.getElementById("waffle"));
@@ -47,10 +49,12 @@
       charts.map = VRU.stateMap(document.getElementById("state-map"), document.getElementById("state-detail"));
     },
     demographics() {
+      VRU.buildFrame("demographics"); VRU.foldDeepDive("demographics");
       charts.demo = VRU.demographicsChart(document.getElementById("heat-chart"), document.getElementById("bar-chart"));
       charts.sankey = VRU.sankeyChart(document.getElementById("sankey-chart"));
     },
     burden() {
+      VRU.buildFrame("burden"); VRU.foldDeepDive("burden");
       charts.burden = VRU.burdenChart(document.getElementById("burden-chart"));
       VRU.wardChart(document.getElementById("ward-chart"), document.getElementById("ward-legend"));
       charts.ageSev = VRU.ageSeverityChart(document.getElementById("agesev-chart"));
@@ -63,6 +67,7 @@
     },
     explorer() { charts.explorer = VRU.explorer(); },
     about() {
+      VRU.renderReferences(document.getElementById("ref-list"));
       VRU.funnel(document.getElementById("funnel-chart"));
       VRU.columnChips(document.getElementById("col-chips"));
       const rows = VRU.validate();

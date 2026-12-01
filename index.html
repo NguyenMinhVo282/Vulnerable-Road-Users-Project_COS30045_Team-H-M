@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261129">
+  <link rel="stylesheet" href="css/style.css?v=20261201">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -148,6 +148,7 @@
           <div class="chart-head">
             <div>
               <h3 id="trend-title">Annual road-crash hospitalisations by road user, 2011–2021</h3>
+              <button type="button" class="ctx-btn sm" data-ctx="lockdown2020"><span>2020: lockdown context</span></button>
               <p class="chart-sub" id="trend-sub">Admitted cases per year</p>
             </div>
             <div class="segmented small" role="radiogroup" aria-label="Measure" id="trend-mode">
@@ -186,19 +187,20 @@
       <div class="wrap subsection reveal">
         <div class="sub-intro">
           <p class="chapter-tag">1.3 · Where does it happen?</p>
-          <h3 class="sub-h">The VRU problem is not the same in every state</h3>
-          <p>Each tile is a state or territory. Pick a measure to colour the map, then click a tile to see how that state's road users changed over time. <b data-v="topVruState"></b> has the highest VRU share (<b data-v="topVruShare"></b> of admissions) and <b data-v="lowVruState"></b> the lowest (<b data-v="lowVruShare"></b>).</p>
+          <h3 class="sub-h">Per person, the VRU problem is not the same in every state</h3>
+          <p>Each state is coloured by the selected measure, from cold (low) to hot (high). The default measure divides VRU admissions by the ABS resident population, so large states are not hot just because they are large. Click a state to see how its road users changed over time. <b data-v="topVruState"></b> has the highest VRU share (<b data-v="topVruShare"></b> of admissions) and <b data-v="lowVruState"></b> the lowest (<b data-v="lowVruShare"></b>).</p>
         </div>
         <div class="controls-row">
           <div class="segmented small" role="radiogroup" aria-label="Map measure" id="map-metric">
-            <button role="radio" data-value="vruShare" aria-checked="true">VRU share</button>
+            <button role="radio" data-value="vruRate" aria-checked="true">VRU per 100k</button>
+            <button role="radio" data-value="vruShare" aria-checked="false">VRU share</button>
             <button role="radio" data-value="vruGrowth" aria-checked="false">VRU growth</button>
             <button role="radio" data-value="avg" aria-checked="false">Average stay</button>
           </div>
         </div>
         <div class="map-grid">
           <figure class="chart-card" aria-labelledby="map-title">
-            <div class="chart-head"><div><h3 id="map-title">States &amp; territories</h3><p class="chart-sub" id="map-caption"></p></div></div>
+            <div class="chart-head"><div><h3 id="map-title">Choropleth: states &amp; territories</h3><p class="chart-sub" id="map-caption"></p></div></div>
             <div class="chart" id="state-map"></div>
           </figure>
           <figure class="chart-card" aria-labelledby="state-title">
@@ -206,28 +208,19 @@
             <div class="chart" id="state-detail"></div>
           </figure>
         </div>
-        <p class="figure-note">Source: BITRE <i>State and territory hospitalised injuries, 2023</i>. The state series counts <span data-v="stateCases"></span> cases. It excludes people who died in hospital within 30 days, and BITRE suppresses small cells ("n.p."), so state totals are slightly lower than the national figure. In this series, car drivers, car passengers and unknown positions are published as one group.</p>
+        <p class="figure-note">Source: BITRE <i>State and territory hospitalised injuries, 2023</i>. The state series counts <span data-v="stateCases"></span> cases. It excludes people who died in hospital within 30 days, and BITRE suppresses small cells ("n.p."), so state totals are slightly lower than the national figure. In this series, car drivers, car passengers and unknown positions are published as one group. Rates use June estimated resident population <a class="cite" href="#ref-abserp" data-ref="abserp">(ABS 2026)</a>; boundaries are ASGS 2021 states and territories <a class="cite" href="#ref-abs2021asgs" data-ref="abs2021asgs">(ABS 2021)</a>.</p>
       </div>
 
       <div class="wrap deep reveal">
         <p class="chapter-tag">Behind the numbers</p>
         <h3 class="sub-h">Why do the trend lines move?</h3>
         <div class="deep-grid">
-          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Counts = exposure × risk</b><p>A hospital count rises if more people travel a certain way (exposure) <i>or</i> if each trip becomes more dangerous (risk). BITRE does not publish kilometres travelled by mode, so the cyclist surge cannot be split into “more riding” versus “riskier riding”. This is the central caveat of Chapter 1.</p></li><li><b>Safety in numbers</b><p>Jacobsen (2003) found that as more people walk and cycle, the risk <i>per person</i> tends to fall, because drivers come to expect them. Rising cyclist admissions therefore do not prove that cycling has become more dangerous per trip.</p></li><li><b>2020 as a natural experiment</b><p>Lockdowns cut commuting traffic and pushed people towards recreational cycling. The car-driver and cyclist lines moving in opposite directions in 2020 shows how quickly admissions follow changes in how people travel.</p></li><li><b>Artefacts are not trends</b><p>The 2012 (VIC) and 2017 (NSW) coding changes can shift counts on their own. A careful analyst reads across those years with caution rather than reporting the shifts as real changes in safety.</p></li></ul></article>
+          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Counts = exposure × risk</b><p>A hospital count rises if more people travel a certain way (exposure) <i>or</i> if each trip becomes more dangerous (risk). BITRE does not publish kilometres travelled by mode, so the cyclist surge cannot be split into “more riding” versus “riskier riding”. This is the central caveat of Chapter 1.</p></li><li><b>Safety in numbers</b><p><a class="cite" href="#ref-jacobsen2003" data-ref="jacobsen2003">Jacobsen (2003)</a> found that as more people walk and cycle, the risk <i>per person</i> tends to fall, because drivers come to expect them. Rising cyclist admissions therefore do not prove that cycling has become more dangerous per trip.</p></li><li><b>2020 as a natural experiment</b><p>Lockdowns cut commuting traffic and pushed people towards recreational cycling. The car-driver and cyclist lines moving in opposite directions in 2020 shows how quickly admissions follow changes in how people travel.</p></li><li><b>Artefacts are not trends</b><p>The 2012 (VIC) and 2017 (NSW) coding changes can shift counts on their own. A careful analyst reads across those years with caution rather than reporting the shifts as real changes in safety.</p></li></ul></article>
           <article class="glass deep-card deep-life"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>In everyday life</h4><ul><li><b>The commute you chose</b><p>Each line on the chart is millions of everyday choices: driving, riding, walking to the station. When those choices change because of fuel prices, e-bikes, lockdowns or new bike lanes, hospital admissions change with them.</p></li><li><b>Autumn and spring rides</b><p>Cyclist admissions peak in mild months (Chapter 1.2). For a rider, the most dangerous time of year is simply when the most people are riding.</p></li><li><b>Where you live</b><p>The state map shows that the VRU problem differs across Australia. Local road design, climate and how people travel all shape what ends up in the local hospital.</p></li></ul></article>
         </div>
       </div>
 
-      <div class="wrap insights reveal">
-        <p class="chapter-tag">Chapter 1 · Key insights</p>
-        <div class="insight-grid">
-          <article class="insight"><span class="insight-n" data-v="cycGrowthTxt"></span><h4>Cycling injuries grow fastest</h4><p>Pedal-cyclist admissions rose from <span data-v="cyc2011"></span> to <span data-v="cyc2021"></span> a year, far faster than any other group.</p></article>
-          <article class="insight"><span class="insight-n" data-v="vruGrowthTxt"></span><h4>Vulnerable road users overall</h4><p>Taken together, pedestrians, cyclists and motorcyclists grew <span data-v="vruGrowthTxt"></span>. In 2021 they still made up nearly half of all admissions.</p></article>
-          <article class="insight"><span class="insight-n" data-v="cyc2020"></span><h4>Pandemic divergence</h4><p>In 2020 cycling admissions went up while car-driver admissions fell (<span data-v="drv2020"></span>). Changes in how people travel showed up directly in hospital records.</p></article>
-        </div>
-        <p class="so-what"><b>So what for planners?</b> Cycling infrastructure is not keeping up with how many people now ride. Protected bike lanes and lower urban speed limits are the levers this trend points to.</p>
-        <button class="next-chapter" data-goto="demographics">Next: who is getting hurt? <span aria-hidden="true">→</span></button>
-      </div>
+      <section class="wrap takeaways" id="take-overview" aria-label="Key takeaways and recommendations"></section>
     </section>
 
     <!-- ===================== TAB 2 : DEMOGRAPHICS / Q2 ===================== -->
@@ -241,6 +234,10 @@
             Motorcycle injuries are concentrated in working-age men. Pedestrian injuries extend well into old age.</p>
         </div>
       </div>
+      <section class="wrap frame-wrap" id="frame-demographics" aria-label="Analysis frame"></section>
+      <section class="wrap takeaways" id="take-demographics" aria-label="Key takeaways and recommendations"></section>
+      <div class="dd-start"></div>
+
       <div class="wrap reveal">
         <ul class="how-to">
           <li><b>Click a row</b> of the heatmap to profile that road user</li>
@@ -296,22 +293,11 @@
         <p class="chapter-tag">Behind the numbers</p>
         <h3 class="sub-h">Why do different people get hurt in different ways?</h3>
         <div class="deep-grid">
-          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Physiological frailty</b><p>Older bodies tolerate less impact energy. The same collision causes more fractures and longer recovery at 75 than at 25. This is why older pedestrians appear in the heatmap and later in the burden chapter.</p></li><li><b>Risk exposure and behaviour</b><p>Young men are over-represented among motorcycle admissions in many countries, reflecting both how much they ride and how they ride. The heatmap shows this clearly for working-age men.</p></li><li><b>The Haddon matrix</b><p>Injury science splits a crash into <i>pre-crash</i>, <i>crash</i> and <i>post-crash</i> phases, each with human, vehicle and environment factors (Haddon, 1980). The Sankey shows that many cyclist and motorcyclist injuries happen with no other vehicle involved. That points to the <i>environment</i> (surfaces, kerbs, drainage) as much as to other drivers.</p></li></ul></article>
+          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Physiological frailty</b><p>Older bodies tolerate less impact energy. The same collision causes more fractures and longer recovery at 75 than at 25. This is why older pedestrians appear in the heatmap and later in the burden chapter.</p></li><li><b>Risk exposure and behaviour</b><p>Young men are over-represented among motorcycle admissions in many countries, reflecting both how much they ride and how they ride. The heatmap shows this clearly for working-age men.</p></li><li><b>The Haddon matrix</b><p>Injury science splits a crash into <i>pre-crash</i>, <i>crash</i> and <i>post-crash</i> phases, each with human, vehicle and environment factors <a class="cite" href="#ref-haddon1980" data-ref="haddon1980">(Haddon 1980)</a>. The Sankey shows that many cyclist and motorcyclist injuries happen with no other vehicle involved. That points to the <i>environment</i> (surfaces, kerbs, drainage) as much as to other drivers.</p></li></ul></article>
           <article class="glass deep-card deep-life"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>In everyday life</h4><ul><li><b>Your grandparents crossing the road</b><p>Signal crossing times are usually set for an average walking speed. Many older pedestrians walk more slowly than that, which helps explain why they feature so heavily in pedestrian admissions.</p></li><li><b>The school run</b><p>Children aged 0–16 make up a large share of cyclist admissions. Safe routes to school, slower speeds near schools and separated paths are everyday decisions that affect these numbers.</p></li><li><b>Potholes, tram tracks and gravel</b><p>Almost half of cyclist admissions involved no other vehicle. A cracked road surface or a slippery tram track can put a rider in hospital as easily as a car can.</p></li></ul></article>
         </div>
       </div>
 
-      <div class="wrap insights reveal">
-        <p class="chapter-tag">Chapter 2 · Key insights</p>
-        <div class="insight-grid">
-          <article class="insight"><span class="insight-n" data-v="ped65Share"></span><h4>Older pedestrians</h4><p>Pedestrians aged 65 and over account for <span data-v="ped65Share"></span> of pedestrian admissions. The 75+ group alone accounts for <span data-v="ped75"></span> cases, a much bigger share than any car-occupant group has at that age.</p></article>
-          <article class="insight"><span class="insight-n" data-v="motoMaleShare"></span><h4>Motorcycling is male</h4><p>Men make up <span data-v="motoMaleShare"></span> of motorcyclist admissions, and the largest single age group is <span data-v="motoPeak"></span>.</p></article>
-          <article class="insight"><span class="insight-n" data-v="cycNonCol"></span><h4>Many cyclist injuries involve no car at all</h4><p>Almost half of cyclist admissions came from falls or loss of control. Road surfaces, drainage grates and kerb design matter as much as driver behaviour.</p></article>
-          <article class="insight"><span class="insight-n" data-v="cycChildShare"></span><h4>Children on bikes</h4><p>Riders aged 0–16 make up <span data-v="cycChildShare"></span> of cyclist admissions. School routes are part of the cycling-safety problem.</p></article>
-        </div>
-        <p class="so-what"><b>So what for planners?</b> One campaign will not fit everyone. Older pedestrians need longer crossing times and safer kerbs. Young male riders need licensing and training measures. Children need safe routes to school.</p>
-        <button class="next-chapter" data-goto="burden">Next: what does it cost the hospital system? <span aria-hidden="true">→</span></button>
-      </div>
     </section>
 
     <!-- ===================== TAB 3 : HEALTHCARE BURDEN / Q3 ===================== -->
@@ -325,6 +311,10 @@
             A single admission can mean one night or several weeks. Bed days show how much hospital care each group actually needed.</p>
         </div>
       </div>
+      <section class="wrap frame-wrap" id="frame-burden" aria-label="Analysis frame"></section>
+      <section class="wrap takeaways" id="take-burden" aria-label="Key takeaways and recommendations"></section>
+      <div class="dd-start"></div>
+
       <div class="wrap reveal">
         <ul class="how-to">
           <li><b>Hover any row</b>: the same road user highlights in all three panels</li>
@@ -454,21 +444,11 @@
         <p class="chapter-tag">Behind the numbers</p>
         <h3 class="sub-h">Why are vulnerable road users hurt so badly?</h3>
         <div class="deep-grid">
-          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Kinetic energy: E = ½mv²</b><p>Crash energy grows with the <i>square</i> of speed. A car body, crumple zones and airbags absorb much of that energy for the people inside. A pedestrian or rider absorbs it directly with their body, which is why a pedestrian admission lasts about twice as long.</p></li><li><b>Impact speed and survival</b><p>The risk of a pedestrian dying rises steeply with car impact speed (Rosén &amp; Sander, 2009). This is the evidence behind 30–40 km/h limits in streets busy with people on foot.</p></li><li><b>The Safe System approach</b><p>Australia's National Road Safety Strategy 2021–30 accepts that people make mistakes. It aims to design roads, speeds and vehicles so that crash forces stay within what the human body can survive. Vulnerable road users are where this principle matters most.</p></li><li><b>Reading the measures correctly</b><p>Length of stay is a proxy for injury severity. The in-hospital fatality rate excludes people who died at the scene, so the true difference between groups is likely larger than the chart shows.</p></li></ul></article>
+          <article class="glass deep-card deep-sci"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/><path d="M7.5 15h9"/></svg>The science</h4><ul><li><b>Kinetic energy: E = ½mv²</b><p>Crash energy grows with the <i>square</i> of speed. A car body, crumple zones and airbags absorb much of that energy for the people inside. A pedestrian or rider absorbs it directly with their body, which is why a pedestrian admission lasts about twice as long.</p></li><li><b>Impact speed and survival</b><p>The risk of a pedestrian dying rises steeply with car impact speed <a class="cite" href="#ref-rosen2009" data-ref="rosen2009">(Rosén &amp; Sander 2009)</a>. This is the evidence behind 30–40 km/h limits in streets busy with people on foot.</p></li><li><b>The Safe System approach</b><p>Australia's National Road Safety Strategy 2021–30 <a class="cite" href="#ref-nrss2021" data-ref="nrss2021">(Infrastructure and Transport Ministers 2021)</a> accepts that people make mistakes. It aims to design roads, speeds and vehicles so that crash forces stay within what the human body can survive. Vulnerable road users are where this principle matters most.</p></li><li><b>Reading the measures correctly</b><p>Length of stay is a proxy for injury severity. The in-hospital fatality rate excludes people who died at the scene, so the true difference between groups is likely larger than the chart shows.</p></li></ul></article>
           <article class="glass deep-card deep-life"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>In everyday life</h4><ul><li><b>Beds that are not available</b><p>Road crashes keep about <b data-v="bedsPerDay"></b> hospital beds occupied every day of the year, roughly the size of a major hospital. Those beds are unavailable to other patients.</p></li><li><b>After discharge</b><p>Every bed day is also time off work, rehabilitation, and family members acting as carers. Pedestrians' long stays (<span data-v="pedAvgTxt"></span>) usually mean long recoveries at home as well.</p></li><li><b>A 10 km/h decision</b><p>Lowering a local speed limit can feel like a small inconvenience to drivers. Physics and the data in this chapter show it can decide whether a pedestrian goes home or stays in hospital for weeks.</p></li></ul></article>
         </div>
       </div>
 
-      <div class="wrap insights reveal">
-        <p class="chapter-tag">Chapter 3 · Key insights</p>
-        <div class="insight-grid">
-          <article class="insight"><span class="insight-n" data-v="pedAvgTxt"></span><h4>Pedestrians stay the longest</h4><p>An average pedestrian admission lasts <span data-v="pedAvgTxt"></span>, about <span data-v="stayRatio"></span>× a car driver's <span data-v="drvAvgTxt"></span>.</p></article>
-          <article class="insight"><span class="insight-n" data-v="pedFatalTxt"></span><h4>…and die most often</h4><p>Pedestrians have an in-hospital fatality rate of <span data-v="pedFatalTxt"></span>, about <span data-v="fatalRatio"></span>× the rate for car drivers (<span data-v="drvFatalTxt"></span>).</p></article>
-          <article class="insight"><span class="insight-n" data-v="motoBedsTxt"></span><h4>Motorcyclists fill the most VRU beds</h4><p>Motorcyclists used <span data-v="motoBedsTxt"></span> bed days. That is more than any other vulnerable group, and close to the total for car drivers, who have far more admissions.</p></article>
-        </div>
-        <p class="so-what"><b>Answering the big question.</b> The scorecard puts <b>pedestrians</b> joint first. They do not get there through volume, which is how car drivers reach the same rank, but through severity: the longest stays and the highest fatality of any group. <b>Motorcyclists</b> come next because they use a large share of beds. <b>Cyclists</b> rank last on severity but first on growth. They are a fast-rising risk to act on before it turns into a severity problem. Funding priorities that rank road users by case counts alone would put pedestrians near the bottom and miss all of this.</p>
-        <button class="next-chapter" data-goto="about">Next: how far can these numbers be trusted? <span aria-hidden="true">→</span></button>
-      </div>
     </section>
 
     <!-- ===================== TAB 4 : EXPLORER ===================== -->
@@ -558,24 +538,15 @@
           <li><b>Hospitalised injuries only.</b> Minor injuries treated in emergency departments, and crashes that were never reported, are not in the data.</li>
         </ul>
 
-        <h3 class="section-h">References</h3>
-        <ol class="refs">
-          <li>Bureau of Infrastructure and Transport Research Economics (BITRE). (2023). <i>Hospitalised injuries from road crashes, Australia 2011–2021</i> and <i>State and territory hospitalised injuries from road crashes 2023</i> [Data sets]. Australian Government.</li>
-          <li>Australian Government. (2021). <i>National Road Safety Strategy 2021–30</i>. Infrastructure and Transport Ministers.</li>
-          <li>World Health Organization. (2023). <i>Global status report on road safety 2023</i>. WHO.</li>
-          <li>Haddon, W. (1980). Advances in the epidemiology of injuries as a basis for public policy. <i>Public Health Reports, 95</i>(5), 411–421.</li>
-          <li>Jacobsen, P. L. (2003). Safety in numbers: More walkers and bicyclists, safer walking and bicycling. <i>Injury Prevention, 9</i>(3), 205–209.</li>
-          <li>Rosén, E., &amp; Sander, U. (2009). Pedestrian fatality risk as a function of car impact speed. <i>Accident Analysis &amp; Prevention, 41</i>(3), 536–542.</li>
-          <li>Munzner, T. (2014). <i>Visualization analysis and design</i>. CRC Press. (Design rationale: marks, channels, and the case against 3D for encoding values.)</li>
-          <li>Tufte, E. R. (2001). <i>The visual display of quantitative information</i> (2nd ed.). Graphics Press.</li>
-        </ol>
+        <h3 class="section-h">References (Harvard)</h3>
+        <ol class="refs" id="ref-list"></ol>
 
         <h3 class="section-h">Design rationale</h3>
         <ul class="limits">
           <li><b>3D only where it cannot distort.</b> Perspective and depth are used for atmosphere (hero road, card tilt) and for one unit chart where every cube equals one bed. No length, area or angle that encodes a value is drawn in 3D.</li>
           <li><b>Every colour has one meaning.</b> The palette has three layers that never borrow from each other. <i>Neutral</i> navy and grey for the interface and annotations (reporting breaks, COVID band, benchmarks). <i>One accent</i>, ice blue, used only for things you can click or have selected. <i>Data colours</i> follow a focus-and-context rule: warm hues are reserved for the three vulnerable road users (coral pedestrians, amber cyclists, violet motorcyclists), car occupants share two tints of one slate blue, and everything else is grey. Secondary splits never add new hues: sex is a lighter or full tint of the group colour, remoteness is three steps of grey with three marker shapes, and magnitude maps use a single-hue ramp.</li>
-          <li><b>Tested, not assumed.</b> <code>scripts/check_palette.py</code> checks WCAG contrast against the background (every data colour is at least 3.6:1) and simulates protanopia, deuteranopia and tritanopia (Machado et al., 2009). The three VRU colours stay clearly distinct (ΔE ≥ 28) under all three, and every series is also labelled directly.</li>
-          <li><b>Overview first, then zoom and filter, then details on demand</b> (Shneiderman's mantra). Each chapter opens with a headline, offers filters, brushing and toggles, and gives exact values in tooltips and data tables.</li>
+          <li><b>Tested, not assumed.</b> <code>scripts/check_palette.py</code> checks WCAG contrast against the background (every data colour is at least 3.6:1) and simulates protanopia, deuteranopia and tritanopia <a class="cite" href="#ref-machado2009" data-ref="machado2009">(Machado, Oliveira &amp; Fernandes 2009)</a>. The three VRU colours stay clearly distinct (ΔE ≥ 28) under all three, and every series is also labelled directly.</li>
+          <li><b>Overview first, then zoom and filter, then details on demand</b> <a class="cite" href="#ref-shneiderman1996" data-ref="shneiderman1996">(Shneiderman 1996)</a>. Each chapter opens with a headline, offers filters, brushing and toggles, and gives exact values in tooltips and data tables.</li>
           <li><b>Accessible by default.</b> Keyboard-operable controls, ARIA labels on every chart, a table alternative for each chart, and reduced motion for users who ask for it.</li>
         </ul>
 
@@ -592,19 +563,22 @@
 
   <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <script src="js/vendor/d3.v7.9.0.min.js?v=20261129"></script>
-  <script src="js/vendor/d3-sankey.v0.12.3.min.js?v=20261129"></script>
-  <script src="js/data.js?v=20261129"></script>
-  <script src="js/data-extra.js?v=20261129"></script>
-  <script src="js/ui.js?v=20261129"></script>
-  <script src="js/chart-trends.js?v=20261129"></script>
-  <script src="js/chart-demographics.js?v=20261129"></script>
-  <script src="js/chart-burden.js?v=20261129"></script>
-  <script src="js/chart-extra.js?v=20261129"></script>
-  <script src="js/chart-depth.js?v=20261129"></script>
-  <script src="js/explorer.js?v=20261129"></script>
-  <script src="js/fx3d.js?v=20261129"></script>
-  <script type="module" src="js/hero-gl.js?v=20261129"></script>
-  <script src="js/main.js?v=20261129"></script>
+  <script src="js/vendor/d3.v7.9.0.min.js?v=20261201"></script>
+  <script src="js/vendor/d3-sankey.v0.12.3.min.js?v=20261201"></script>
+  <script src="js/data.js?v=20261201"></script>
+  <script src="js/icons.js?v=20261201"></script>
+  <script src="js/references.js?v=20261201"></script>
+  <script src="js/data-extra.js?v=20261201"></script>
+  <script src="js/ui.js?v=20261201"></script>
+  <script src="js/chart-trends.js?v=20261201"></script>
+  <script src="js/chart-demographics.js?v=20261201"></script>
+  <script src="js/chart-burden.js?v=20261201"></script>
+  <script src="js/chart-extra.js?v=20261201"></script>
+  <script src="js/chart-depth.js?v=20261201"></script>
+  <script src="js/explorer.js?v=20261201"></script>
+  <script src="js/fx3d.js?v=20261201"></script>
+  <script src="js/frames.js?v=20261201"></script>
+  <script type="module" src="js/hero-gl.js?v=20261201"></script>
+  <script src="js/main.js?v=20261201"></script>
 </body>
 </html>
