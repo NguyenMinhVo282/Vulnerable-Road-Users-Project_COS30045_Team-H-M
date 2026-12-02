@@ -6,7 +6,7 @@
 (function (VRU) {
   const VIEWED = "viewed 1 December 2026";
   VRU.REFS = {
-    abc2020: { cite: "ABC News 2020", kind: "news", text: `ABC News 2020, 'Australia is facing a "once-in-a-lifetime opportunity" as cycling booms, advocates say', <i>ABC News</i>, ${VIEWED}`, url: "https://www.abc.net.au/news/12247870" },
+    abc2020: { cite: "ABC News 2020a", kind: "news", text: `ABC News 2020a, 'Australia is facing a "once-in-a-lifetime opportunity" as cycling booms, advocates say', <i>ABC News</i>, ${VIEWED}`, url: "https://www.abc.net.au/news/12247870" },
     aap2025: { cite: "AAP 2025", kind: "news", text: `Australian Associated Press (AAP) 2025, 'Call to slow city traffic amid rising pedestrian deaths', <i>AAP News</i>, 20 August, ${VIEWED}`, url: "https://aapnews.aap.com.au/news/call-to-slow-city-traffic-amid-rising-pedestrian-deaths" },
     bicyclenet2020a: { cite: "Bicycle Network 2020a", kind: "news", text: `Bicycle Network 2020a, 'Sydney plans to keep pedalling', <i>Bicycle Network</i>, 10 July, ${VIEWED}`, url: "https://bicyclenetwork.com.au/newsroom/2020/07/10/sydney-plans-to-keep-pedalling/" },
     caradvice2023: { cite: "CarAdvice 2023", kind: "news", text: `<i>CarAdvice</i> 2023, 'Regional roads accounted for two-thirds of Australia's 2022 road toll', 1 March, ${VIEWED}`, url: "https://www.caradvice.com.au/news/australian-road-toll-2022-regional-roads/" },
@@ -17,6 +17,12 @@
     unsw2025: { cite: "UNSW 2025", kind: "news", text: `University of New South Wales (UNSW) 2025, 'E-bike popularity is booming. But are they as safe as regular bikes?', <i>UNSW Newsroom</i>, January, ${VIEWED}`, url: "https://www.unsw.edu.au/newsroom/news/2025/01/e-bike-popularity-is-booming-but-are-they-as-safe-as-regular-bikes" },
     bicyclenet2023b: { cite: "Bicycle Network 2023b", kind: "news", text: `Bicycle Network 2023b, 'Bike crash report shows the importance of protected routes', <i>Bicycle Network</i>, 5 September, ${VIEWED}`, url: "https://bicyclenetwork.com.au/newsroom/2023/09/05/bike-crash-report-reveals-need-for-better-protected-routes/" },
     flinders2025: { cite: "Flinders University 2025", kind: "news", text: `Flinders University 2025, 'Road crash injuries are on the rise in Australia – how can we stop them?', <i>Flinders University News</i>, 19 June, ${VIEWED}`, url: "https://news.flinders.edu.au/blog/2025/06/20/road-crash-injuries-are-on-the-rise-in-australia-how-can-we-stop-them/" },
+    abc2018: { cite: "ABC News 2018", kind: "news", text: `ABC News 2018, '"Poor drivers, bad road design": what's behind the spike in pedestrian deaths?', <i>ABC News</i>, 25 May, ${VIEWED}`, url: "https://www.abc.net.au/news/2018-05-25/pedestrian-death-rise-as-debate-over-motorists-smartphones-rages/9794560" },
+    abc2020b: { cite: "ABC News 2020b", kind: "news", text: `ABC News 2020b, 'On your bike — if you can find one: nationwide bicycle shortage prompts Christmas warning', <i>ABC News</i>, 25 September, ${VIEWED}`, url: "https://www.abc.net.au/news/2020-09-25/bike-shops-cant-keep-up-with-demand/12689360" },
+    abc2024: { cite: "ABC News 2024", kind: "news", text: `ABC News 2024, 'Speed review among recommendations to make Victorian roads safer for pedestrians, cyclists', <i>ABC News</i>, 2 May, ${VIEWED}`, url: "https://www.abc.net.au/news/2024-05-02/road-safety-victoria-pedestrians-cyclists-parliamentary-inquiry/103796264" },
+    abc2025: { cite: "ABC News 2025", kind: "news", text: `ABC News 2025, 'Two motorcyclists killed in separate crashes on Gold Coast', <i>ABC News</i>, 7 October, ${VIEWED}`, url: "https://www.abc.net.au/news/2025-10-07/motorcyclists-killed-in-separate-crashes-on-gold-coast/105860542" },
+    abc2026a: { cite: "ABC News 2026a", kind: "news", text: `ABC News 2026a, 'Motorcyclist dies after hitting pothole on Western Highway in Victoria', <i>ABC News</i>, 13 September, ${VIEWED}`, url: "https://www.abc.net.au/news/2026-09-13/motocyclist-dies-after-hitting-pothole-on-western-highway/107148416" },
+    abc2026b: { cite: "ABC News 2026b", kind: "news", text: `ABC News 2026b, 'Victoria's pothole problem and where roads are the worst revealed in data dive', <i>ABC News</i>, 17 September, ${VIEWED}`, url: "https://www.abc.net.au/news/2026-09-17/vago-report-data-dive-reveals-victoria-pothole-problem/107154372" },
     abs2021asgs: { cite: "ABS 2021", text: `Australian Bureau of Statistics (ABS) 2021, <i>Australian Statistical Geography Standard (ASGS) Edition 3: digital boundary files, July 2021 – June 2026</i>, ABS, Canberra, ${VIEWED}`, url: "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs-edition-3/jul2021-jun2026/access-and-downloads/digital-boundary-files" },
     abserp: { cite: "ABS 2026", text: `Australian Bureau of Statistics (ABS) 2026, <i>Quarterly population estimates (ERP), by state/territory, sex and age (ERP_Q)</i>, ABS Data API, ${VIEWED}`, url: "https://data.api.abs.gov.au/rest/data/ABS,ERP_Q,1.0.0/all" },
     beck2019: { cite: "Beck et al. 2019", kind: "research", text: `Beck, B, Stevenson, MR, Cameron, P, Oxley, J, Newstead, S, Olivier, J, Boufous, S & Gabbe, BJ 2019, 'Crash characteristics of on-road single-bicycle crashes: an under-recognised problem', <i>Injury Prevention</i>, vol. 25, no. 5, pp. 448–452`, url: "https://doi.org/10.1136/injuryprev-2018-043014" },
@@ -54,8 +60,9 @@
 
   /* Real-world context: articles that match each insight precisely */
   VRU.CONTEXT = {
-    lockdown2020: { title: "2020 lockdowns: fewer cars, more bikes", lead: "The 2020 divergence in Chapter 1 (cyclists up, car drivers down) lines up with what happened on Australian roads during the COVID-19 lockdowns: traffic volumes fell sharply while bicycle sales and riding surged.",
+    lockdown2020: { title: "2020 lockdowns: fewer cars, more bikes", lead: "In 2020, with gyms closed and everyone stuck near home, Australians dug old bikes out of the shed and bought new ones, and bike shops ran out of stock. Fewer cars were on the road. That is the story behind the opposite lines for cyclists and car drivers in Chapter 1.",
       items: [
+        ["abc2020b", "STORY: shops could not keep up. Buyers were warned to order Christmas bikes early because of a nationwide shortage, the knock-on effect of the lockdown riding boom."],
         ["bicyclenet2020a", "EVENT: within five months of the first lockdown, Sydney opened six pop-up cycleways to cope with the surge in riding."],
         ["newdaily2020", "EVENT: cyclists were urged to 'use it or lose it' as councils rolled out temporary bike lanes during the 2020 restrictions."],
         ["ntro2020", "Traffic fell by up to 30% during the national lockdown, but fatal crashes fell only about 10% and cyclist deaths rose."],
@@ -71,15 +78,20 @@
         ["jacobsen2003", "Classic study: as more people walk and cycle, the risk per person tends to fall (safety in numbers)."]] },
     olderPeds: { title: "Older pedestrians and crossing design", lead: "Pedestrians aged 65+ account for almost a quarter of pedestrian admissions and stay in hospital the longest. Crossing design is one reason.",
       items: [
+        ["abc2024", "STORY: a Victorian parliamentary inquiry heard about pedestrian crossings where the lights do not stay green long enough, and recommended a review of speed zones around schools and shops."],
+        ["abc2018", "STORY: Victoria Walks explained why older people are at risk: they walk slower than signals assume, and the most common crash is a driver turning without giving way to someone crossing."],
         ["newdaily2018", "ISSUE: seniors walk at about 0.9 m/s, but a typical signal allows about 1.2 m/s, so older people often lack time to cross at formal crossings."],
         ["cmarc2021", "Western Australian review of treatments for older pedestrians and pedestrians with disabilities: refuges, signal timing, countdown timers and speed reduction."]] },
     singleBike: { title: "Cyclists hurt with no other vehicle involved", lead: "The Sankey shows that 44% of cyclist admissions were non-collision crashes. Australian in-depth studies point to road surfaces, potholes and tram tracks.",
       items: [
+        ["abc2026b", "STORY: the Victorian Auditor-General found around half of the state's roads in poor or very poor condition in 2024, and drivers and riders have been reporting damaged roads in record numbers."],
+        ["abc2026a", "STORY (a motorcyclist, not a cyclist): a rider died after his bike reportedly hit a pothole on the Western Highway. Police are still investigating the cause. It shows how a bad surface alone, with no other vehicle, can end in a serious crash."],
         ["bicyclenet2023b", "ISSUE: Bicycle Network's crash survey found that bike crashes are significantly under-reported and that appropriate infrastructure plays a vital role in rider safety. Hospital data capture only part of the problem."],
         ["beck2019", "In a Victorian in-depth study, single-bicycle crashes were 48% of on-road crashes, often involving potholes, objects and tram tracks."],
         ["boufous2013", "Single-vehicle bicycle crashes caused hospitalised injuries as serious as multi-vehicle crashes, and over half of hospitalised on-road cyclists were in single-vehicle crashes."]] },
     speed30: { title: "Lower urban speed limits", lead: "Pedestrians have the most severe injuries of any road user because they absorb the crash energy directly. Lower speeds in busy pedestrian streets are the Safe System response.",
       items: [
+        ["abc2024", "STORY: after hearing from walkers and riders, a Victorian inquiry recommended a priority review of speed zones, especially around schools and shops."],
         ["aap2025", "EVENT: pedestrian deaths rose sharply in 2025 and advocates called for 30 km/h limits in city streets, while industry groups argued for targeted reductions."],
         ["rosen2009", "Pedestrian fatality risk rises steeply with car impact speed."],
         ["yarra2024", "Melbourne's City of Yarra has trialled 30 km/h local streets since 2018 and expanded the trial area."],
@@ -91,6 +103,7 @@
         ["dinh2016", "In NSW, rural and regional major-trauma mortality fell after the 2009 trauma plan set up transfer networks to metropolitan trauma centres."]] },
     motorcycle: { title: "Young male riders", lead: "Men make up nearly 90% of motorcyclist admissions, and novice and young riders feature heavily in recent road-toll reporting.",
       items: [
+        ["abc2025", "STORY: a rider-safety advocate pointed out that motorbikes are about 4% of registered vehicles but 21% of the people killed on the roads."],
         ["nsw2024", "EVENT: NSW reported deaths of riders aged 16–25 rising from 12 in 2023 to 21 in 2024, and called a motorcycle safety roundtable."]] },
     cost: { title: "What hospital beds cost the community", lead: "Road crashes fill about 493 hospital beds every day. Each hospitalised injury carries a large social cost beyond the hospital stay.",
       items: [

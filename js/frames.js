@@ -189,7 +189,7 @@
       },
       demographics: {
         take: [
-          ["walk", "Older pedestrians are over-represented", `People aged 65+ account for ${T.ped65Share} of pedestrian admissions, and ${T.ped75} were aged 75+ ${C("bitre2023")}. Many older pedestrians walk more slowly than the speed that signal timing assumes ${C("cmarc2021")}.`, "olderPeds"],
+          ["walk", "Older pedestrians are over-represented", `People aged 65+ account for ${T.ped65Share} of pedestrian admissions, and ${T.ped75} were aged 75+ ${C("bitre2023")}. Many older pedestrians walk more slowly than the speed that signal timing assumes ${C(["cmarc2021", "abc2018"])}.`, "olderPeds"],
           ["motorbike", "Motorcycling injuries are concentrated in men", `Men account for ${T.motoMaleShare} of motorcyclist admissions, peaking ${T.motoPeak} ${C("bitre2023")}. Recent NSW reporting on rising deaths among young riders points the same way ${C("nsw2024")}.`, "motorcycle"],
           ["bike", "Many rider injuries involve no other vehicle", `${T.cycNonCol} of cyclist and ${T.motoNonCol} of motorcyclist admissions were non-collision crashes, while ${T.pedCar} of pedestrian admissions involved a car, pick-up or van ${C("bitre2023")}. In-depth Australian studies link single-bicycle crashes to potholes, surfaces and tram tracks ${C(["beck2019", "boufous2013"])}, and cycling advocates note that bike crashes are significantly under-reported ${C("bicyclenet2023b")}.`, "singleBike"],
           ["users", "Different phases, different fixes", `In Haddon's matrix, pedestrian injuries point to the vehicle and its speed, while rider falls point to the road environment ${C("haddon1980")}.`, null]
