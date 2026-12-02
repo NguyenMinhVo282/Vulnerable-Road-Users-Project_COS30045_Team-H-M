@@ -190,8 +190,8 @@
       demographics: {
         take: [
           ["walk", "Older pedestrians are over-represented", `People aged 65+ account for ${T.ped65Share} of pedestrian admissions, and ${T.ped75} were aged 75+ ${C("bitre2023")}. Many older pedestrians walk more slowly than the speed that signal timing assumes ${C("cmarc2021")}.`, "olderPeds"],
-          ["motorbike", "Motorcycling injuries are concentrated in men", `Men account for ${T.motoMaleShare} of motorcyclist admissions, peaking ${T.motoPeak} ${C("bitre2023")}.`, null],
-          ["bike", "Many rider injuries involve no other vehicle", `${T.cycNonCol} of cyclist and ${T.motoNonCol} of motorcyclist admissions were non-collision crashes, while ${T.pedCar} of pedestrian admissions involved a car, pick-up or van ${C("bitre2023")}. In-depth Australian studies link single-bicycle crashes to potholes, surfaces and tram tracks ${C(["beck2019", "boufous2013"])}.`, "singleBike"],
+          ["motorbike", "Motorcycling injuries are concentrated in men", `Men account for ${T.motoMaleShare} of motorcyclist admissions, peaking ${T.motoPeak} ${C("bitre2023")}. Recent NSW reporting on rising deaths among young riders points the same way ${C("nsw2024")}.`, "motorcycle"],
+          ["bike", "Many rider injuries involve no other vehicle", `${T.cycNonCol} of cyclist and ${T.motoNonCol} of motorcyclist admissions were non-collision crashes, while ${T.pedCar} of pedestrian admissions involved a car, pick-up or van ${C("bitre2023")}. In-depth Australian studies link single-bicycle crashes to potholes, surfaces and tram tracks ${C(["beck2019", "boufous2013"])}, and cycling advocates note that bike crashes are significantly under-reported ${C("bicyclenet2023b")}.`, "singleBike"],
           ["users", "Different phases, different fixes", `In Haddon's matrix, pedestrian injuries point to the vehicle and its speed, while rider falls point to the road environment ${C("haddon1980")}.`, null]
         ],
         recs: [
@@ -208,7 +208,7 @@
           ["heartbeat", "Counting cases hides the harm", `Pedestrians are ${T.pedCaseShare} of admissions but ${T.pedDeathShare} of in-hospital deaths ${C("bitre2023")}. A ranking by counts would place them near the bottom.`, null],
           ["user", "Age multiplies severity", `Pedestrians aged 75+ stay ${T.ped75Avg} with a ${T.ped75Fatal} fatality rate (${T.ped75FatalCI}) ${C(["bitre2023", "wilson1927"])}.`, "olderPeds"],
           ["map-pin", "Distance matters for drivers, not pedestrians", `Regional car drivers stay ${T.drvRegLonger} longer than city drivers, and rural trauma outcomes depend on transfer to major trauma centres ${C("dinh2016")}. Pedestrian stays barely change with remoteness, so their severity comes from the crash itself.`, "regional"],
-          ["bed", "The system-wide cost", `Road crashes fill about ${T.bedsPerDay} hospital beds every day ${C("bitre2023", "authors' calculation")}, and each hospitalised injury carries a large social cost ${C("bitre2022")}.`, "cost"]
+          ["bed", "The system-wide cost", `Road crashes fill about ${T.bedsPerDay} hospital beds every day ${C("bitre2023", "authors' calculation")}, and each hospitalised injury carries a large social cost ${C("bitre2022")}. Recent reporting shows road-crash hospitalisation rates rising over the past decade ${C("flinders2025")}.`, "cost"]
         ],
         recs: [
           ["30–40 km/h limits in streets with high pedestrian activity", "①③", "Pedestrians", C(["rosen2009", "yarra2024", "nrss2021"])],

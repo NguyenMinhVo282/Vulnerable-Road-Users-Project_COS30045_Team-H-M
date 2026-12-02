@@ -787,3 +787,8 @@ details.dd[open] > summary { border-bottom: 1px solid var(--line); }
 
 .bridge { display: block; }
 .bridge .lv-badge { display: inline-block; margin-right: 10px; vertical-align: 1px; }
+
+/* v10 — source-type badges in the context drawer */
+.ctx-kind { display: inline-block; margin: 0 0 6px; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.07); color: var(--ink-2); }
+.ctx-list li.k-news { border-color: rgba(125,211,252,.45); background: rgba(125,211,252,.06); }
+.ctx-list li.k-news .ctx-kind { background: var(--accent); color: var(--accent-ink); }
