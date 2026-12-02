@@ -5,23 +5,35 @@
    ========================================================= */
 (function (VRU) {
   const f1 = d3.format(".1f"), f2 = d3.format(".2f"), fInt = d3.format(",");
-  const VB = [300, 122];
+  let VB = [300, 122];
+  let UID = 0;
 
   /* ---------------- mini chart primitives ---------------- */
-  const mini = el => d3.select(el).append("svg").attr("viewBox", `0 0 ${VB[0]} ${VB[1]}`).attr("class", "mini-svg").attr("role", "img");
+  const mini = el => d3.select(el).append("svg").attr("viewBox", `0 0 ${VB[0]} ${VB[1]}`).attr("class", "mini-svg" + (VB[0] > 400 ? " hero" : "")).attr("role", "img");
+  // soft gradient fill (colour → transparent) in the spirit of the reference dashboard
+  function grad(svg, color, dir) {
+    const id = "gr" + (++UID), g = svg.append("defs").append("linearGradient").attr("id", id)
+      .attr("x1", 0).attr("y1", 0).attr("x2", dir === "v" ? 0 : 1).attr("y2", dir === "v" ? 1 : 0);
+    if (dir === "v") { g.append("stop").attr("offset", "0%").attr("stop-color", color).attr("stop-opacity", 0.5); g.append("stop").attr("offset", "100%").attr("stop-color", color).attr("stop-opacity", 0); }
+    else { g.append("stop").attr("offset", "0%").attr("stop-color", color).attr("stop-opacity", 0.35); g.append("stop").attr("offset", "100%").attr("stop-color", color).attr("stop-opacity", 1); }
+    return `url(#${id})`;
+  }
 
-  function miniLines(el, series, { y0 = 0, ref = null, label = d => d.short, yfmt = d3.format("d"), aria }) {
+  function miniLines(el, series, { y0 = 0, ref = null, label = d => d.short, yfmt = d3.format("d"), xticks = null, xfmt = d3.format("d"), aria }) {
     const svg = mini(el).attr("aria-label", aria);
-    const m = { t: 10, r: 62, b: 18, l: 30 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
+    const big = VB[0] > 400, m = { t: 10, r: big ? 100 : 62, b: big ? 24 : 18, l: big ? 40 : 30 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
     const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     const xs = series[0].values.map(v => v.x);
-    const x = d3.scaleLinear(d3.extent(xs), [0, w]);
+    const x = d3.scaleLinear(d3.extent(xs), [big ? 22 : 0, w]);
     const y = d3.scaleLinear([Math.min(y0, d3.min(series, s => d3.min(s.values, v => v.y))), d3.max(series, s => d3.max(s.values, v => v.y))], [h, 0]).nice();
     g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(3).tickFormat(yfmt).tickSize(-w)).call(a => a.select(".domain").remove()).call(a => a.selectAll("line").attr("stroke-opacity", 0.15));
-    g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).tickValues(d3.extent(xs)).tickFormat(d3.format("d")).tickSize(0)).call(a => a.select(".domain").remove());
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${h})`).call(d3.axisBottom(x).tickValues(xticks || d3.extent(xs)).tickFormat(xfmt).tickSize(0)).call(a => a.select(".domain").remove());
     if (ref != null) g.append("line").attr("x1", 0).attr("x2", w).attr("y1", y(ref)).attr("y2", y(ref)).attr("stroke", "#94a3b8").attr("stroke-dasharray", "3 3");
     const line = d3.line().x(d => x(d.x)).y(d => y(d.y)).curve(d3.curveMonotoneX);
-    g.selectAll("path.l").data(series).join("path").attr("fill", "none").attr("stroke", d => d.color).attr("stroke-width", d => d.hl ? 3 : 1.6).attr("opacity", d => d.hl ? 1 : 0.6).attr("d", d => line(d.values));
+    const area = d3.area().x(d => x(d.x)).y0(h).y1(d => y(d.y)).curve(d3.curveMonotoneX);
+    series.filter(d => d.hl).forEach(d => g.append("path").attr("d", area(d.values)).attr("fill", grad(svg, d.color, "v")));
+    g.selectAll("path.l").data(series).join("path").attr("fill", "none").attr("stroke", d => d.color).attr("stroke-width", d => d.hl ? 3 : 1.6).attr("opacity", d => d.hl ? 1 : 0.6).attr("d", d => line(d.values))
+      .style("filter", d => d.hl ? `drop-shadow(0 0 5px ${d.color})` : null);
     const ends = series.map(s => ({ s, y: y(s.values[s.values.length - 1].y) })).sort((a, b) => a.y - b.y);
     for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 11) ends[i].y = ends[i - 1].y + 11;
     g.selectAll("text.e").data(ends).join("text").attr("class", "mini-lbl").attr("x", w + 4).attr("y", d => d.y).attr("dy", "0.35em").attr("fill", d => d.s.color).text(d => label(d.s));
@@ -34,7 +46,7 @@
     const lo = Math.min(0, d3.min(rows, r => r.v)), hi = Math.max(0, d3.max(rows, r => r.v));
     const x = d3.scaleLinear([lo, hi], [0, w]).nice(), y = d3.scaleBand(rows.map(r => r.k), [0, h]).padding(0.28);
     g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", h).attr("stroke", "#94a3b8").attr("stroke-opacity", 0.5);
-    g.selectAll("rect").data(rows).join("rect").attr("x", r => x(Math.min(0, r.v))).attr("width", r => Math.abs(x(r.v) - x(0))).attr("y", r => y(r.k)).attr("height", y.bandwidth()).attr("rx", 3).attr("fill", r => r.c).attr("opacity", r => r.dim ? 0.35 : 1);
+    g.selectAll("rect").data(rows).join("rect").attr("x", r => x(Math.min(0, r.v))).attr("width", r => Math.abs(x(r.v) - x(0))).attr("y", r => y(r.k)).attr("height", y.bandwidth()).attr("rx", 3).attr("fill", r => grad(svg, r.c, "h")).attr("opacity", r => r.dim ? 0.4 : 1);
     g.selectAll("text.k").data(rows).join("text").attr("class", "mini-lbl k").attr("x", -6).attr("y", r => y(r.k) + y.bandwidth() / 2).attr("dy", "0.35em").attr("text-anchor", "end").text(r => r.k);
     g.selectAll("text.v").data(rows).join("text").attr("class", "mini-lbl v").attr("x", r => Math.max(x(r.v), x(0)) + 4).attr("y", r => y(r.k) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => fmt(r.v));
   }
@@ -123,48 +135,41 @@
         verdict: "Growth is concentrated in cycling and tracks exposure. Plan for more riders, and measure kilometres travelled so that risk can be separated from volume."
       },
       demographics: {
-        kicker: "Chapter 2 · Analysis frame", question: "Who gets hurt, and how does it happen?",
-        answer: `Each mode injures a different person in a different way: <b>older pedestrians hit by vehicles</b>, <b>working-age men on motorcycles</b>, and <b>cyclists who fall with no other vehicle involved</b>.`,
-        cells: [
-          { q: "Which ages?", a: `Pedestrians aged 65+ are ${T.ped65Share} of pedestrian admissions.`, dd: 0, ctx: "olderPeds",
-            draw: el => {
-              const tot = k => d3.sum(VRU.demo.filter(d => d.group === k), d => d.cases);
-              miniHeat(el, VRU3.map(G), VRU.AGES, (r, a) => d3.sum(VRU.demo.filter(d => d.group === r.key && d.age === a), d => d.cases) / tot(r.key) * 100, { aria: "Age share heatmap for pedestrians, cyclists and motorcyclists", fmt: v => Math.round(v) });
-            } },
-          { q: "Which sex?", a: `Men are ${T.motoMaleShare} of motorcyclist admissions.`, dd: 0,
-            draw: el => miniBars(el, VRU3.concat(["Car driver"]).map(k => { const t = d3.sum(VRU.demo.filter(d => d.group === k), d => d.cases); return { k: G(k).short, v: d3.sum(VRU.demo.filter(d => d.group === k && d.sex === "Male"), d => d.cases) / t * 100, c: G(k).color }; }), { fmt: v => f1(v) + "% male", aria: "Share of admissions that are male" }) },
-          { q: "Hit by what?", a: `${T.pedCar} of pedestrians were hit by a car, pick-up or van; ${T.cycNonCol} of cyclists crashed with no other vehicle.`, dd: 1, ctx: "singleBike",
+        poster: true, kicker: "Chapter 2 · Analysis frame", title: "Who gets <em>hurt</em>, and how?",
+        sub: `Each mode of travel injures a different person in a different way.`, badge: "BITRE 2011–2021",
+        kpis: [[T.ped65Share, "of pedestrian admissions are aged 65+", G("Pedestrian").color, 0], [T.pedCar, "of pedestrians were hit by a car, pick-up or van", G("Pedestrian").color, 1], [fInt(S.totalCases), "road-crash admissions analysed", "#eaf0fa", null]],
+        hero: { q: "Which ages carry the burden?", a: `Share of each road user's admissions in each age group, cold (low) to hot (high). Pedestrians aged 65+ are ${T.ped65Share} of pedestrian admissions; cyclists peak at 40–64.`, dd: 0, ctx: "olderPeds",
+          draw: el => {
+            const tot = k => d3.sum(VRU.demo.filter(d => d.group === k), d => d.cases);
+            miniHeat(el, VRU3.concat(["Car driver"]).map(G), VRU.AGES, (r, a) => d3.sum(VRU.demo.filter(d => d.group === r.key && d.age === a), d => d.cases) / tot(r.key) * 100, { aria: "Age share heatmap by road user", fmt: v => Math.round(v) + "%" });
+          } },
+        panels: [
+          { n: "②", q: "Which sex?", big: T.motoMaleShare, color: G("Motorcyclist").color, label: "of motorcyclist admissions are men", dd: 0,
+            draw: el => miniBars(el, VRU3.concat(["Car driver"]).map(k => { const t = d3.sum(VRU.demo.filter(d => d.group === k), d => d.cases); return { k: G(k).short, v: d3.sum(VRU.demo.filter(d => d.group === k && d.sex === "Male"), d => d.cases) / t * 100, c: G(k).color }; }), { fmt: v => f1(v) + "%", aria: "Share of admissions that are male" }) },
+          { n: "③", q: "Hit by what?", big: T.cycNonCol, color: G("Pedal cyclist").color, label: "of cyclist admissions: no other vehicle", dd: 1, ctx: "singleBike",
             draw: el => {
               const row = k => { const m = VRU.mech.filter(d => d.group === k), t = d3.sum(m, d => d.cases), p = c => d3.sum(m.filter(d => c.includes(d.cp)), d => d.cases) / t * 100; return { key: k, short: G(k).short, car: p(["car"]), fall: p(["noncol"]), oth: p(["heavy", "fixed", "vru", "unspec"]) }; };
               miniStack(el, VRU3.map(row), [{ k: "car", l: "car / van", c: "#e2e8f0" }, { k: "fall", l: "no other vehicle", c: "#94a3b8" }, { k: "oth", l: "other", c: "#475569", ink: "#eaf0fa" }], { aria: "Crash counterparty shares for each vulnerable road user" });
             } },
-          { q: "So what links them?", a: "Who gets hurt (age) and how (mechanism) decide how severe the injury is. That is Chapter 3.", dd: 2,
-            draw: el => miniStat(el, { big: T.ped75Avg, sub: "average stay for pedestrians aged 75+ (Chapter 3.2)", icon: "bed", color: G("Pedestrian").color, aria: "Pedestrians aged 75 and over stay " + T.ped75Avg }) }
+          { n: "④", q: "How bad is it afterwards?", big: T.ped75Avg, color: G("Pedestrian").color, label: "average stay, pedestrians aged 75+ (Chapter 3)", go: "burden",
+            draw: el => miniBars(el, VRU.AGES.map(a => { const d = VRU.ageSev.find(x => x.group === "Pedestrian" && x.age === a); return { k: a, v: d.avg, c: G("Pedestrian").color, dim: a !== "75+" && a !== "65-74" }; }), { fmt: v => f1(v) + " d", aria: "Pedestrian average stay by age group" }) }
         ],
-        side: [[T.ped65Share, "of pedestrian admissions are 65+", "walk"], [T.motoMaleShare, "of motorcyclist admissions are men", "motorbike"], [T.cycNonCol, "of cyclist admissions: no other vehicle", "bike"]],
         verdict: "One campaign cannot fit all. Older pedestrians need crossing design, riders need surface maintenance, and young male motorcyclists need licensing and training."
       },
       burden: {
-        kicker: "Chapter 3 · Analysis frame", question: "How severe is it, and who should come first?",
-        answer: `Counted by cases, pedestrians look minor. Weighed by severity, they come first: <b>${T.pedCaseShare}</b> of admissions but <b>${T.pedDeathShare}</b> of in-hospital deaths.`,
-        cells: [
-          { q: "How long in hospital?", a: `Pedestrians stay ${T.pedAvgTxt}, ${T.stayRatio}× a car driver.`, dd: 0,
+        poster: true, kicker: "Chapter 3 · Analysis frame", title: "How <em>severe</em> is it?",
+        sub: `Counted by cases, pedestrians look minor. Weighed by severity, they come first.`, badge: "BITRE 2011–2021",
+        kpis: [[T.pedCaseShare, "of admissions are pedestrians", G("Pedestrian").color, 4], [T.pedDeathShare, "of in-hospital deaths are pedestrians", G("Pedestrian").color, 4], [T.bedsPerDay, "hospital beds filled every day", "#eaf0fa", 1]],
+        hero: { q: "Does age make it worse?", a: `Average length of stay by age group. Pedestrians aged 75+ stay ${T.ped75Avg} with a ${T.ped75Fatal} fatality rate (${T.ped75FatalCI}).`, dd: 2,
+          draw: el => miniLines(el, ["Pedestrian", "Motorcyclist", "Car driver", "Pedal cyclist"].map(k => ({ ...G(k), hl: k === "Pedestrian", values: VRU.ageSev.filter(d => d.group === k && d.cases >= 100).map(d => ({ x: VRU.AGES.indexOf(d.age), y: d.avg })) })), { yfmt: d => d + " d", xticks: d3.range(7), xfmt: i => VRU.AGES[i], aria: "Average stay by age group and road user" }) },
+        panels: [
+          { n: "②", q: "Do counts mislead?", big: f1(S.pedDeathShare / S.pedCaseShare) + "×", color: G("Pedestrian").color, label: "pedestrians' share of deaths vs their share of admissions", dd: 4,
+            draw: el => miniBars(el, [["Admissions", S.pedCaseShare], ["Bed days", S.pedBedShare], ["Deaths", S.pedDeathShare]].map(([k, v]) => ({ k, v, c: G("Pedestrian").color })), { fmt: v => f1(v) + "%", aria: "Pedestrian share of admissions, bed days and deaths" }) },
+          { n: "③", q: "How long in hospital?", big: T.pedAvgTxt, color: G("Pedestrian").color, label: `average pedestrian stay, ${T.stayRatio}× a car driver`, dd: 0,
             draw: el => miniBars(el, VRU.burden.filter(b => b.key !== "Other").sort((a, b) => b.avg - a.avg).map(b => ({ k: b.short, v: b.avg, c: b.color })), { fmt: v => f2(v) + " d", aria: "Average length of stay by road user" }) },
-          { q: "Do counts mislead?", a: `${T.pedCaseShare} of cases → ${T.pedBedShare} of bed days → ${T.pedDeathShare} of deaths.`, dd: 4,
-            draw: el => miniBars(el, [["Admissions", S.pedCaseShare], ["Bed days", S.pedBedShare], ["In-hospital deaths", S.pedDeathShare]].map(([k, v]) => ({ k, v, c: G("Pedestrian").color })), { fmt: v => f1(v) + "%", aria: "Pedestrian share of admissions, bed days and deaths" }) },
-          { q: "Does age make it worse?", a: `Aged 75+: ${T.ped75Avg}, fatality ${T.ped75Fatal} (${T.ped75FatalCI}).`, dd: 2,
-            draw: el => miniLines(el, ["Pedestrian", "Car driver"].map(k => ({ ...G(k), hl: k === "Pedestrian", values: VRU.ageSev.filter(d => d.group === k && d.cases >= 100).map(d => ({ x: VRU.AGES.indexOf(d.age), y: d.avg })) })), { yfmt: d => d + "d", aria: "Average stay by age group" }) },
-          { q: "Does distance matter?", a: `Regional car drivers stay ${T.drvRegLonger} longer; pedestrians are severe everywhere.`, dd: 6, ctx: "regional",
-            draw: el => miniBars(el, ["Car driver", "Pedestrian"].flatMap(k => VRU.REMOTE.map(a => { const r = VRU.remote.find(d => d.group === k && d.area === a); return { k: `${G(k).short} · ${a === "Major Cities" ? "city" : a.toLowerCase()}`, v: r.avg, c: G(k).color, dim: a !== "Regional" }; })), { fmt: v => f2(v) + " d", aria: "Average stay by remoteness" }) },
-          { q: "What does it cost?", a: `About ${T.bedsPerDay} beds are occupied every day by road-crash patients.`, dd: 1, ctx: "cost",
-            draw: el => miniStat(el, { big: T.bedsPerDay, sub: "hospital beds filled every day, 2011–2021", icon: "bed", color: "#eaf0fa", aria: T.bedsPerDay + " beds per day" }) },
-          { q: "Who is most likely to die?", a: `Pedestrians: ${T.pedFatalTxt}, ${T.fatalRatio}× car drivers. This puts them joint #1 on the priority scorecard.`, dd: 7,
-            draw: el => {
-              const rows = VRU.burden.filter(b => b.key !== "Other");
-              miniBars(el, rows.map(b => ({ k: b.short, v: b.fatal, c: b.color })).sort((a, b) => b.v - a.v), { fmt: v => f2(v) + "%", aria: "In-hospital fatality rate by road user" });
-            } }
+          { n: "④", q: "Does distance matter?", big: T.drvRegLonger, color: G("Car driver").color, label: "longer stays for regional car drivers; pedestrians severe everywhere", dd: 6, ctx: "regional",
+            draw: el => miniBars(el, ["Car driver", "Pedestrian"].flatMap(k => VRU.REMOTE.map(a => { const r = VRU.remote.find(d => d.group === k && d.area === a); return { k: `${G(k).short} · ${a === "Major Cities" ? "city" : a.toLowerCase()}`, v: r.avg, c: G(k).color, dim: a !== "Regional" }; })), { fmt: v => f2(v) + " d", aria: "Average stay by remoteness" }) }
         ],
-        side: [[T.pedAvgTxt, "average pedestrian stay", "walk"], [T.pedDeathShare, "of in-hospital deaths are pedestrians", "heartbeat"], [T.bedsPerDay, "beds filled every day", "bed"]],
         verdict: "Rank priorities by severity, not by counts. Pedestrians first; motorcyclists for bed demand; cyclists on a watch list as numbers grow."
       }
     };
@@ -227,6 +232,48 @@
     const host = document.getElementById("frame-" + tab);
     if (!host || !cfg) return VRU.buildTakeaways(tab);
     const nums = "①②③④⑤⑥";
+    if (cfg.poster) {
+      host.innerHTML = `
+        <div class="poster frame" id="frame-card-${tab}">
+          <aside class="poster-left">
+            <p class="poster-kicker">${cfg.kicker}</p>
+            <h2 class="poster-title">${cfg.title}</h2>
+            <p class="poster-sub">${cfg.sub}</p>
+            <span class="poster-badge">${cfg.badge}</span>
+            <div class="poster-kpis">${cfg.kpis.map(([b, l, col, dd], i) => `<button type="button" class="pk" data-dd="${dd == null ? "" : dd}" style="--c:${col}"><b>${b}</b><span>${l}</span></button>`).join("")}</div>
+            <p class="poster-verdict"><span>Conclusion</span>${cfg.verdict}</p>
+            <button class="btn btn-ghost frame-dl" type="button">${VRU.icon("arrow-right")} Download frame (PNG)</button>
+          </aside>
+          <section class="poster-main">
+            <article class="pm-hero fcell" tabindex="0" role="button">
+              <header><span class="fnum">①</span><h4>${cfg.hero.q}</h4>${cfg.hero.ctx ? VRU.ctxButton(cfg.hero.ctx) : ""}</header>
+              <div class="fchart"></div><p class="fans">${cfg.hero.a}</p>
+            </article>
+            <div class="pm-row">${cfg.panels.map(() => `<article class="pm-panel fcell" tabindex="0" role="button"></article>`).join("")}</div>
+          </section>
+          <p class="frame-foot">Source: ${VRU.REFS.bitre2023.cite}; ${VRU.REFS.abserp.cite} (population). Click any panel or number to open its full interactive chart.</p>
+        </div>`;
+      const go = (x) => () => x.go ? (location.hash = x.go) : VRU.openDeep(tab, x.dd);
+      VB = [640, 150];
+      const hero = host.querySelector(".pm-hero");
+      cfg.hero.draw(hero.querySelector(".fchart"));
+      hero.addEventListener("click", e => { if (!e.target.closest("[data-ctx]")) go(cfg.hero)(); });
+      hero.addEventListener("keydown", e => { if (e.key === "Enter") go(cfg.hero)(); });
+      VB = [300, 84];
+      host.querySelectorAll(".pm-panel").forEach((el, i) => {
+        const pn = cfg.panels[i];
+        el.setAttribute("aria-label", `${pn.q} ${pn.big} ${pn.label}`);
+        el.innerHTML = `<header><span class="fnum">${pn.n}</span><h4>${pn.q}</h4></header><p class="pm-big" style="color:${pn.color}">${pn.big}</p><p class="pm-label">${pn.label}</p><div class="fchart"></div>${pn.ctx ? VRU.ctxButton(pn.ctx) : ""}`;
+        pn.draw(el.querySelector(".fchart"));
+        el.addEventListener("click", e => { if (!e.target.closest("[data-ctx]")) go(pn)(); });
+        el.addEventListener("keydown", e => { if (e.key === "Enter") go(pn)(); });
+      });
+      VB = [300, 122];
+      host.querySelectorAll(".pk").forEach(k => k.addEventListener("click", () => { if (k.dataset.dd !== "") VRU.openDeep(tab, +k.dataset.dd); }));
+      host.querySelector(".frame-dl").addEventListener("click", () => VRU.downloadFrame(host.querySelector(".frame"), `vru-${tab}-analysis-frame.png`));
+      VRU.buildTakeaways(tab);
+      return;
+    }
     host.innerHTML = `
       <div class="frame glass" id="frame-card-${tab}">
         <div class="frame-head">

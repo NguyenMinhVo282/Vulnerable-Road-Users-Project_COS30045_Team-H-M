@@ -792,3 +792,52 @@ details.dd[open] > summary { border-bottom: 1px solid var(--line); }
 .ctx-kind { display: inline-block; margin: 0 0 6px; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.07); color: var(--ink-2); }
 .ctx-list li.k-news { border-color: rgba(125,211,252,.45); background: rgba(125,211,252,.06); }
 .ctx-list li.k-news .ctx-kind { background: var(--accent); color: var(--accent-ink); }
+
+/* =========================================================
+   v11 — poster dashboard frame (title block · hero chart · 3 panels)
+   ========================================================= */
+.poster { position: relative; display: grid; grid-template-columns: 270px 1fr; gap: 22px; padding: 26px 26px 14px; border-radius: 24px; overflow: hidden;
+  background: radial-gradient(900px 400px at 85% -10%, rgba(125,211,252,.10), transparent 60%), radial-gradient(700px 400px at 0% 110%, rgba(255,111,97,.10), transparent 60%), linear-gradient(180deg, #14203a, #0c1528);
+  border: 1px solid var(--line-2); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.poster-left { display: flex; flex-direction: column; gap: 12px; }
+.poster-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); font-weight: 700; margin: 0; }
+.poster-title { font-family: var(--display); font-size: clamp(40px, 4.2vw, 58px); line-height: 1; letter-spacing: -.03em; margin: 0; font-weight: 700; }
+.poster-title em { font-style: italic; color: var(--ped); }
+.poster-sub { color: var(--ink-2); font-size: 14px; margin: 0; }
+.poster-badge { align-self: flex-start; padding: 6px 16px; border-radius: 6px; background: linear-gradient(180deg, #f3f6fb, #c7d2e4); color: #0b1426; font-size: 12.5px; font-weight: 800; letter-spacing: .04em; }
+.poster-kpis { display: grid; gap: 4px; margin-top: 6px; }
+.pk { font: inherit; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 10px 0 6px; cursor: pointer; color: var(--ink); }
+.pk b { display: block; font-family: var(--display); font-size: 40px; line-height: 1; letter-spacing: -.02em; color: var(--c); text-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+.pk span { font-size: 12px; color: var(--ink-3); }
+.pk:hover b { filter: brightness(1.15); }
+.poster-verdict { margin: auto 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(125,211,252,.3); background: rgba(125,211,252,.06); font-size: 12.5px; line-height: 1.5; }
+.poster-verdict span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; margin-bottom: 3px; }
+.poster-main { display: grid; grid-template-rows: auto 1fr; gap: 14px; min-width: 0; }
+.pm-hero, .pm-panel { background: rgba(7,13,26,.5); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; cursor: pointer; transition: border-color .25s, transform .3s var(--ease); position: relative; }
+.pm-hero:hover, .pm-panel:hover, .pm-hero:focus-visible, .pm-panel:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.pm-hero header { display: flex; align-items: center; gap: 10px; margin-bottom: 2px; }
+.pm-hero header .ctx-btn { margin: 0 0 0 auto; }
+.pm-hero h4 { font-size: 15px; margin: 0; letter-spacing: .01em; }
+.pm-hero .fchart { padding: 4px 0; }
+.pm-hero .fans { font-size: 12.5px; color: var(--ink-2); margin: 4px 0 0; max-width: 780px; }
+.pm-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pm-panel header { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line-2); margin-bottom: 8px; }
+.pm-panel h4 { font-size: 14px; margin: 0; letter-spacing: .02em; font-weight: 600; }
+.pm-big { font-family: var(--display); font-size: clamp(34px, 3.4vw, 46px); line-height: 1; margin: 0; letter-spacing: -.02em; font-weight: 700; text-shadow: 0 0 24px currentColor; }
+.pm-label { font-size: 12px; color: var(--ink-3); margin: 2px 0 6px; min-height: 30px; }
+.mini-svg.hero .mini-lbl { font-size: 12px; }
+.mini-svg.hero .mini-cell { font-size: 12.5px; }
+.mini-svg.hero .axis text { font-size: 11px; }
+.poster .frame-dl { align-self: flex-start; margin-top: 6px; font-size: 12px; padding: 8px 14px; }
+.poster .frame-foot { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 1100px) { .poster { grid-template-columns: 1fr; } .poster-kpis { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .pm-row { grid-template-columns: 1fr; } .poster-kpis { grid-template-columns: 1fr; } }
+
+.poster { padding: 20px 22px 10px; gap: 18px; }
+.poster-main { gap: 10px; }
+.pm-hero, .pm-panel { padding: 10px 14px; }
+.pm-label { min-height: 26px; margin-bottom: 2px; }
+.pm-big { font-size: clamp(30px, 3vw, 40px); }
+.poster-title { font-size: clamp(36px, 3.6vw, 50px); }
+.pk b { font-size: 34px; }
+.pk { padding: 8px 0 4px; }
