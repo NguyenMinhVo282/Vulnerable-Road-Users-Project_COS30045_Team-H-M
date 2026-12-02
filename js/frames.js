@@ -29,7 +29,7 @@
 
   function miniBars(el, rows, { fmt, aria, zero = true }) {
     const svg = mini(el).attr("aria-label", aria);
-    const m = { t: 6, r: 52, b: 4, l: 92 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
+    const m = { t: 6, r: 68, b: 4, l: 92 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
     const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     const lo = Math.min(0, d3.min(rows, r => r.v)), hi = Math.max(0, d3.max(rows, r => r.v));
     const x = d3.scaleLinear([lo, hi], [0, w]).nice(), y = d3.scaleBand(rows.map(r => r.k), [0, h]).padding(0.28);
