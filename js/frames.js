@@ -9,7 +9,7 @@
   let UID = 0;
 
   /* ---------------- mini chart primitives ---------------- */
-  const mini = el => d3.select(el).append("svg").attr("viewBox", `0 0 ${VB[0]} ${VB[1]}`).attr("class", "mini-svg" + (VB[0] > 400 ? " hero" : "")).attr("role", "img");
+  const mini = el => d3.select(el).append("svg").attr("viewBox", `0 0 ${VB[0]} ${VB[1]}`).attr("class", "mini-svg" + (VB[0] > 400 ? " mini-wide" : "")).attr("role", "img");
   // soft gradient fill (colour → transparent) in the spirit of the reference dashboard
   function grad(svg, color, dir) {
     const id = "gr" + (++UID), g = svg.append("defs").append("linearGradient").attr("id", id)
@@ -93,7 +93,7 @@
   function miniMap(el, { aria }) {
     const svg = mini(el).attr("aria-label", aria);
     const stats = Object.fromEntries(VRU.stateStats.map(s => [s.key, s]));
-    const proj = d3.geoConicEqualArea().parallels([-18, -36]).rotate([-134, 0]).fitExtent([[70, 4], [296, 146]], VRU.geo);
+    const proj = d3.geoConicEqualArea().parallels([-18, -36]).rotate([-134, 0]).fitExtent([[78, 3], [VB[0] - 4, VB[1] - 3]], VRU.geo);
     const path = d3.geoPath(proj);
     const col = d3.scaleSequential(d3.extent(VRU.stateStats, s => s.vruRate), VRU.hotInterp);
     svg.selectAll("path").data(VRU.geo.features).join("path").attr("d", path).attr("fill", f => col(stats[f.properties.key].vruRate)).attr("stroke", "#0b1426").attr("stroke-width", 0.6);
@@ -101,9 +101,29 @@
     svg.append("text").attr("class", "mini-lbl").attr("x", 4).attr("y", 20).text("VRU admissions");
     svg.append("text").attr("class", "mini-lbl").attr("x", 4).attr("y", 32).text("per 100k / year");
     [[top, 60], [low, 92]].forEach(([s, yy], i) => {
-      svg.append("text").attr("class", "mini-big").attr("x", 4).attr("y", yy).attr("fill", col(s.vruRate)).text(f1(s.vruRate));
+      svg.append("text").attr("class", "mini-big").attr("x", 4).attr("y", yy).attr("fill", i ? "#8fc1e3" : "#ff7a6b").text(f1(s.vruRate));
       svg.append("text").attr("class", "mini-lbl").attr("x", 4).attr("y", yy + 12).text(`${i ? "lowest" : "highest"}: ${s.key}`);
     });
+  }
+
+  function miniSankey(el, groups, { aria }) {
+    const svg = mini(el).attr("aria-label", aria);
+    const links = VRU.mech.filter(d => groups.includes(d.group) && d.cases > 0).map(d => ({ source: d.group, target: d.cp, value: d.cases }));
+    const short = { car: "car / van", heavy: "truck / bus", fixed: "fixed object", noncol: "no other vehicle", vru: "bike / person", unspec: "unspecified" };
+    const cps = VRU.CP.filter(c => links.some(l => l.target === c.key));
+    const sk = d3.sankey().nodeId(d => d.id).nodeWidth(6).nodePadding(4).nodeSort(null).extent([[66, 2], [VB[0] - 82, VB[1] - 2]]);
+    const { nodes, links: L } = sk({ nodes: [...groups.map(k => ({ id: k, name: G(k).short, color: G(k).color, side: "L" })), ...cps.map(c => ({ id: c.key, name: short[c.key], color: "#8b97ad", side: "R" }))], links });
+    svg.selectAll("path").data(L).join("path").attr("d", d3.sankeyLinkHorizontal()).attr("fill", "none").attr("stroke", d => d.source.color).attr("stroke-opacity", 0.45).attr("stroke-width", d => Math.max(0.6, d.width));
+    svg.selectAll("rect").data(nodes).join("rect").attr("x", d => d.x0).attr("y", d => d.y0).attr("width", d => d.x1 - d.x0).attr("height", d => Math.max(1, d.y1 - d.y0)).attr("fill", d => d.color);
+    svg.selectAll("text").data(nodes.filter(d => d.y1 - d.y0 > 4)).join("text").attr("class", "mini-lbl k").attr("x", d => d.side === "L" ? d.x0 - 4 : d.x1 + 4).attr("y", d => (d.y0 + d.y1) / 2).attr("dy", "0.35em").attr("text-anchor", d => d.side === "L" ? "end" : "start").text(d => d.name);
+  }
+
+  // same four-measure ranking as the full priority scorecard
+  function priority() {
+    const rows = VRU.burden.filter(b => b.key !== "Other").map(b => { const t = VRU.trends.find(x => x.key === b.key).values; return { ...b, growth: (t[10].cases / t[0].cases - 1) * 100 }; });
+    ["growth", "beds", "avg", "fatal"].forEach(k => { const o = rows.slice().sort((a, b) => b[k] - a[k]); rows.forEach(r => r["r" + k] = o.indexOf(r) + 1); });
+    rows.forEach(r => r.score = (r.rgrowth + r.rbeds + r.ravg + r.rfatal) / 4);
+    return rows.sort((a, b) => a.score - b.score || b.fatal - a.fatal);
   }
 
   function miniStat(el, { big, sub, icon, color, aria }) {
@@ -119,20 +139,24 @@
     const S = VRU.stats, T = VRU.text, C = VRU.cite;
     return {
       overview: {
-        kicker: "Chapter 1 · Analysis frame", question: "How big is the problem, and is it growing?",
-        answer: `Cycling injuries are the growing problem, rising <b>${T.cycGrowthTxt}</b> while the population grew <b>${T.popGrowthTxt}</b>, and the pattern follows how much people ride.`,
+        kicker: "Overview · The story at a glance", question: "What do we know, and what should we ask next?",
+        answer: `<b>${T.totalCases}</b> road-crash admissions in 11 years; <b>${f1(S.vruShare)}%</b> were vulnerable road users. Follow the questions ①→⑥.`,
         cells: [
-          { q: "Which group is growing?", a: `Cyclists ${T.cycGrowthTxt} since 2011; pedestrians ${f1(S.pedGrowth)}%.`, dd: 0,
+          { q: "Who is in the data?", a: `Of ${T.totalCases} admissions, ${T.vruCases} were pedestrians, cyclists or motorcyclists.`, target: "#story-map",
+            draw: el => miniBars(el, VRU.burden.slice().sort((a, b) => b.cases - a.cases).map(b => ({ k: b.short, v: b.cases, c: b.color })), { fmt: v => d3.format(".3~s")(v), aria: "Admissions by road user" }) },
+          { q: "Which group is growing?", a: `Cyclists ${T.cycGrowthTxt} since 2011; pedestrians ${f1(S.pedGrowth)}%.`, target: "#scrolly-trends",
             draw: el => miniLines(el, VRU.trends.filter(t => t.key !== "Other" && t.key !== "Car passenger").map(t => ({ ...t, hl: t.key === "Pedal cyclist", values: t.values.map(v => ({ x: v.year, y: v.index })) })), { y0: 70, ref: 100, aria: "Index of admissions 2011=100 by road user" }) },
-          { q: "Did the 2020 lockdown shift it?", a: `In 2020 cyclists ${T.cyc2020} while car drivers ${T.drv2020}.`, dd: 0, ctx: "lockdown2020",
+          { q: "Did the 2020 lockdown shift it?", a: `In 2020 cyclists ${T.cyc2020} while car drivers ${T.drv2020}.`, target: "#scrolly-trends", ctx: "lockdown2020",
             draw: el => miniBars(el, ["Pedal cyclist", "Car driver", "Pedestrian", "Motorcyclist"].map(k => ({ k: G(k).short, v: VRU.trends.find(t => t.key === k).values[9].yoy, c: G(k).color })), { fmt: v => (v > 0 ? "+" : "") + f1(v) + "%", aria: "Year-on-year change in 2020" }) },
-          { q: "When in the year?", a: `Cyclist admissions peak in ${T.cycPeakMonth}, ${T.cycSeason} above ${T.cycLowMonth}.`, dd: 1,
-            draw: el => miniLines(el, ["Pedal cyclist", "Car driver"].map(k => ({ ...G(k), hl: k === "Pedal cyclist", values: VRU.season.find(s => s.key === k).values.map(v => ({ x: v.i + 1, y: v.index })) })), { y0: 70, ref: 100, aria: "Monthly admissions index by month" }) },
-          { q: "Where, per person?", a: `VRU admission rates differ ${f1(S.rateRatio)}× between states once population is accounted for.`, dd: 2,
-            draw: el => miniMap(el, { aria: "Choropleth of VRU admissions per 100,000 residents by state" }) }
+          { q: "When in the year?", a: `Cyclist admissions peak in ${T.cycPeakMonth}, ${T.cycSeason} above ${T.cycLowMonth}.`, target: "#radial-chart",
+            draw: el => miniLines(el, ["Pedal cyclist", "Car driver"].map(k => ({ ...G(k), hl: k === "Pedal cyclist", values: VRU.season.find(s => s.key === k).values.map(v => ({ x: v.i + 1, y: v.index })) })), { y0: 70, ref: 100, xfmt: m => VRU.MONTHS[m - 1].slice(0, 3), aria: "Monthly admissions index by month" }) },
+          { q: "Where, per person?", a: `VRU admission rates differ ${f1(S.rateRatio)}× between states once population is counted.`, target: "#state-map",
+            draw: el => miniMap(el, { aria: "Choropleth of VRU admissions per 100,000 residents by state" }) },
+          { q: "Next: who, and how badly?", a: `Counts are not harm. Pedestrians are ${T.pedCaseShare} of admissions but ${T.pedDeathShare} of in-hospital deaths. Chapters 2 and 3 explain why.`, go: "burden",
+            draw: el => miniBars(el, [["Admissions", S.pedCaseShare], ["Bed days", S.pedBedShare], ["Deaths", S.pedDeathShare]].map(([k, v]) => ({ k, v, c: G("Pedestrian").color })), { fmt: v => f1(v) + "%", aria: "Pedestrian share of admissions, bed days and deaths" }) }
         ],
         side: [["+" + f1(S.cycGrowth) + "%", "cyclist admissions, 2011→21", "bike"], [T.popGrowthTxt, "population growth, same period", "users"], [fInt(S.totalCases), "admissions in total", "building-hospital"]],
-        verdict: "Growth is concentrated in cycling and tracks exposure. Plan for more riders, and measure kilometres travelled so that risk can be separated from volume."
+        verdict: "Cycling injuries are growing fastest and follow how much people ride. The next question is who is hurt, and how badly."
       },
       demographics: {
         poster: true, kicker: "Chapter 2 · Analysis frame", title: "Who gets <em>hurt</em>, and how?",
@@ -152,7 +176,13 @@
               miniStack(el, VRU3.map(row), [{ k: "car", l: "car / van", c: "#e2e8f0" }, { k: "fall", l: "no other vehicle", c: "#94a3b8" }, { k: "oth", l: "other", c: "#475569", ink: "#eaf0fa" }], { aria: "Crash counterparty shares for each vulnerable road user" });
             } },
           { n: "④", q: "How bad is it afterwards?", big: T.ped75Avg, color: G("Pedestrian").color, label: "average stay, pedestrians aged 75+ (Chapter 3)", go: "burden",
-            draw: el => miniBars(el, VRU.AGES.map(a => { const d = VRU.ageSev.find(x => x.group === "Pedestrian" && x.age === a); return { k: a, v: d.avg, c: G("Pedestrian").color, dim: a !== "75+" && a !== "65-74" }; }), { fmt: v => f1(v) + " d", aria: "Pedestrian average stay by age group" }) }
+            draw: el => miniBars(el, VRU.AGES.map(a => { const d = VRU.ageSev.find(x => x.group === "Pedestrian" && x.age === a); return { k: a, v: d.avg, c: G("Pedestrian").color, dim: a !== "75+" && a !== "65-74" }; }), { fmt: v => f1(v) + " d", aria: "Pedestrian average stay by age group" }) },
+          { n: "⑤", q: "Into what do they crash?", big: T.motoNonCol, color: G("Motorcyclist").color, label: "of motorcyclist admissions: no other vehicle", dd: 1,
+            draw: el => miniSankey(el, VRU3, { aria: "Flows from vulnerable road users to crash counterparty" }) },
+          { n: "⑥", q: "How many of each?", big: f1(S.vruShare) + "%", color: "#eaf0fa", label: "of all admissions are vulnerable road users", dd: 0,
+            draw: el => miniBars(el, VRU.burden.slice().sort((a, b) => b.cases - a.cases).map(b => ({ k: b.short, v: b.cases, c: b.color })), { fmt: v => d3.format(".3~s")(v), aria: "Admissions by road user" }) },
+          { n: "⑦", q: "Children on bikes?", big: T.cycChildShare, color: G("Pedal cyclist").color, label: "of cyclist admissions are aged 0–16", dd: 0,
+            draw: el => miniBars(el, VRU.AGES.map(a => ({ k: a, v: d3.sum(VRU.demo.filter(d => d.group === "Pedal cyclist" && d.age === a), d => d.cases), c: G("Pedal cyclist").color, dim: a !== "0-7" && a !== "8-16" })), { fmt: v => d3.format(",")(v), aria: "Cyclist admissions by age" }) }
         ],
         verdict: "One campaign cannot fit all. Older pedestrians need crossing design, riders need surface maintenance, and young male motorcyclists need licensing and training."
       },
@@ -168,7 +198,13 @@
           { n: "③", q: "How long in hospital?", big: T.pedAvgTxt, color: G("Pedestrian").color, label: `average pedestrian stay, ${T.stayRatio}× a car driver`, dd: 0,
             draw: el => miniBars(el, VRU.burden.filter(b => b.key !== "Other").sort((a, b) => b.avg - a.avg).map(b => ({ k: b.short, v: b.avg, c: b.color })), { fmt: v => f2(v) + " d", aria: "Average length of stay by road user" }) },
           { n: "④", q: "Does distance matter?", big: T.drvRegLonger, color: G("Car driver").color, label: "longer stays for regional car drivers; pedestrians severe everywhere", dd: 6, ctx: "regional",
-            draw: el => miniBars(el, ["Car driver", "Pedestrian"].flatMap(k => VRU.REMOTE.map(a => { const r = VRU.remote.find(d => d.group === k && d.area === a); return { k: `${G(k).short} · ${a === "Major Cities" ? "city" : a.toLowerCase()}`, v: r.avg, c: G(k).color, dim: a !== "Regional" }; })), { fmt: v => f2(v) + " d", aria: "Average stay by remoteness" }) }
+            draw: el => miniBars(el, ["Car driver", "Pedestrian"].flatMap(k => VRU.REMOTE.map(a => { const r = VRU.remote.find(d => d.group === k && d.area === a); return { k: `${k === "Car driver" ? "Driver" : "Walker"} · ${a === "Major Cities" ? "city" : a.toLowerCase()}`, v: r.avg, c: G(k).color, dim: a !== "Regional" }; })), { fmt: v => f2(v) + " d", aria: "Average stay by remoteness" }) },
+          { n: "⑤", q: "Who is most likely to die?", big: T.pedFatalTxt, color: G("Pedestrian").color, label: `pedestrian in-hospital fatality, ${T.fatalRatio}× car drivers`, dd: 5, ctx: "speed30",
+            draw: el => miniBars(el, VRU.burden.filter(b => b.key !== "Other").sort((a, b) => b.fatal - a.fatal).map(b => ({ k: b.short, v: b.fatal, c: b.color })), { fmt: v => f2(v) + "%", aria: "In-hospital fatality rate by road user" }) },
+          { n: "⑥", q: "Who fills the beds?", big: T.motoBedsTxt, color: G("Motorcyclist").color, label: "bed days used by motorcyclists, the most of any VRU", dd: 0, ctx: "cost",
+            draw: el => miniBars(el, VRU.burden.slice().sort((a, b) => b.beds - a.beds).map(b => ({ k: b.short, v: b.beds, c: b.color })), { fmt: v => d3.format(".3~s")(v), aria: "Total bed days by road user" }) },
+          { n: "⑦", q: "Who comes first?", big: "#1=", color: G("Pedestrian").color, label: "pedestrians tie first on mean rank (lower is higher priority)", dd: 7,
+            draw: el => miniBars(el, priority().map(b => ({ k: b.short, v: b.score, c: b.color })), { fmt: v => "rank " + f1(v), aria: "Mean priority rank by road user" }) }
         ],
         verdict: "Rank priorities by severity, not by counts. Pedestrians first; motorcyclists for bed demand; cyclists on a watch list as numbers grow."
       }
@@ -186,9 +222,9 @@
           ["map-pin", "Rates differ by state", `Per 100,000 residents, VRU admission rates range from ${f1(S.rateLow.vruRate)} in ${S.rateLow.key} to ${f1(S.rateHigh.vruRate)} in ${S.rateHigh.key} each year ${C(["bitre2023", "abserp"])}. Without per-kilometre exposure data, these are population rates, not risk per trip.`, null]
         ],
         recs: [
-          ["Build protected cycling routes ahead of demand", "1.1, 1.2", "Cyclists", C(["nrss2021", "jacobsen2003"])],
-          ["Collect kilometres travelled by mode, so that risk can be separated from volume", "1.1, 1.3 (limitation)", "Planners, researchers", C("who2023")],
-          ["Time cycling-safety campaigns and roadworks around the autumn and spring peaks", "1.2", "Cyclists", C("bitre2023")]
+          ["Build protected cycling routes ahead of demand", "②③", "Cyclists", C(["nrss2021", "jacobsen2003"])],
+          ["Collect kilometres travelled by mode, so that risk can be separated from volume", "②⑤ (limitation)", "Planners, researchers", C("who2023")],
+          ["Time cycling-safety campaigns and roadworks around the autumn and spring peaks", "④", "Cyclists", C("bitre2023")]
         ],
         next: ["demographics", "Next: who gets hurt, and how?"]
       },
@@ -249,21 +285,23 @@
               <header><span class="fnum">①</span><h4>${cfg.hero.q}</h4>${cfg.hero.ctx ? VRU.ctxButton(cfg.hero.ctx) : ""}</header>
               <div class="fchart"></div><p class="fans">${cfg.hero.a}</p>
             </article>
-            <div class="pm-row">${cfg.panels.map(() => `<article class="pm-panel fcell" tabindex="0" role="button"></article>`).join("")}</div>
+            ${cfg.panels.map(() => `<article class="pm-panel fcell" tabindex="0" role="button"></article>`).join("")}
+            <div class="pm-flow"><p>How the argument flows</p><ol>${[cfg.hero.q, ...cfg.panels.map(p => p.q)].map((q, i) => `<li><span>${"①②③④⑤⑥⑦"[i]}</span>${q}</li>`).join("")}</ol></div>
           </section>
           <p class="frame-foot">Source: ${VRU.REFS.bitre2023.cite}; ${VRU.REFS.abserp.cite} (population). Click any panel or number to open its full interactive chart.</p>
         </div>`;
       const go = (x) => () => x.go ? (location.hash = x.go) : VRU.openDeep(tab, x.dd);
-      VB = [640, 150];
+      VB = [600, 188];
       const hero = host.querySelector(".pm-hero");
       cfg.hero.draw(hero.querySelector(".fchart"));
       hero.addEventListener("click", e => { if (!e.target.closest("[data-ctx]")) go(cfg.hero)(); });
       hero.addEventListener("keydown", e => { if (e.key === "Enter") go(cfg.hero)(); });
-      VB = [300, 84];
+      VB = [300, 78];
       host.querySelectorAll(".pm-panel").forEach((el, i) => {
         const pn = cfg.panels[i];
+        VB = i === 0 ? [300, 150] : [300, 78];
         el.setAttribute("aria-label", `${pn.q} ${pn.big} ${pn.label}`);
-        el.innerHTML = `<header><span class="fnum">${pn.n}</span><h4>${pn.q}</h4></header><p class="pm-big" style="color:${pn.color}">${pn.big}</p><p class="pm-label">${pn.label}</p><div class="fchart"></div>${pn.ctx ? VRU.ctxButton(pn.ctx) : ""}`;
+        el.innerHTML = `<header><span class="fnum">${pn.n}</span><h4>${pn.q}</h4>${pn.ctx ? VRU.ctxButton(pn.ctx) : ""}</header><div class="pm-stat"><p class="pm-big" style="color:${pn.color}">${pn.big}</p><p class="pm-label">${pn.label}</p></div><div class="fchart"></div>`;
         pn.draw(el.querySelector(".fchart"));
         el.addEventListener("click", e => { if (!e.target.closest("[data-ctx]")) go(pn)(); });
         el.addEventListener("keydown", e => { if (e.key === "Enter") go(pn)(); });
@@ -287,14 +325,18 @@
             <p class="fs-verdict"><span>Conclusion</span>${cfg.verdict}</p>
           </aside>
         </div>
-        <p class="frame-foot">Source: ${VRU.REFS.bitre2023.cite}; ${VRU.REFS.abserp.cite} (population). Numbers ①–${nums[cfg.cells.length - 1]} follow the order of the argument. Click a panel to open its full interactive chart.</p>
+        <p class="frame-foot">Source: ${VRU.REFS.bitre2023.cite}; ${VRU.REFS.abserp.cite} (population). Numbers ①–${nums[cfg.cells.length - 1]} follow the order of the argument. Click a panel to jump to its full interactive chart.</p>
       </div>`;
     const grid = d3.select(host).select(".frame-grid");
     cfg.cells.forEach((c, i) => {
       const cell = grid.append("article").attr("class", "fcell").attr("tabindex", 0).attr("role", "button").attr("aria-label", `${c.q} ${c.a.replace(/<[^>]+>/g, "")}. Open full chart.`);
       cell.html(`<header><span class="fnum">${nums[i]}</span><h4>${c.q}</h4></header><div class="fchart"></div><p class="fans">${c.a}</p>${c.ctx ? VRU.ctxButton(c.ctx) : ""}${i < cfg.cells.length - 1 ? `<span class="farrow" aria-hidden="true">${VRU.icon("arrow-right")}</span>` : ""}`);
       c.draw(cell.select(".fchart").node());
-      const go = () => VRU.openDeep(tab, c.dd);
+      const go = () => {
+        if (c.go) location.hash = c.go;
+        else if (c.target) document.querySelector(c.target).scrollIntoView({ behavior: VRU.reduceMotion ? "auto" : "smooth", block: "center" });
+        else VRU.openDeep(tab, c.dd);
+      };
       cell.on("click", e => { if (!e.target.closest("[data-ctx]")) go(); }).on("keydown", e => { if (e.key === "Enter") go(); });
     });
     host.querySelector(".frame-dl").addEventListener("click", () => VRU.downloadFrame(host.querySelector(".frame"), `vru-${tab}-analysis-frame.png`));

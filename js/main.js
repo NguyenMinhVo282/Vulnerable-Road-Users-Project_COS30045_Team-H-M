@@ -38,7 +38,7 @@
   /* ---------- lazy chart builders ---------- */
   const builders = {
     overview() {
-      VRU.buildTakeaways("overview");
+      VRU.buildFrame("overview");
       VRU.heroBackground();
       VRU.countUp();
       VRU.waffle(document.getElementById("waffle"));

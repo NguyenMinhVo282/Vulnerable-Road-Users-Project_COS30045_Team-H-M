@@ -825,9 +825,9 @@ details.dd[open] > summary { border-bottom: 1px solid var(--line); }
 .pm-panel h4 { font-size: 14px; margin: 0; letter-spacing: .02em; font-weight: 600; }
 .pm-big { font-family: var(--display); font-size: clamp(34px, 3.4vw, 46px); line-height: 1; margin: 0; letter-spacing: -.02em; font-weight: 700; text-shadow: 0 0 24px currentColor; }
 .pm-label { font-size: 12px; color: var(--ink-3); margin: 2px 0 6px; min-height: 30px; }
-.mini-svg.hero .mini-lbl { font-size: 12px; }
-.mini-svg.hero .mini-cell { font-size: 12.5px; }
-.mini-svg.hero .axis text { font-size: 11px; }
+.mini-svg.mini-wide .mini-lbl { font-size: 12px; }
+.mini-svg.mini-wide .mini-cell { font-size: 12.5px; }
+.mini-svg.mini-wide .axis text { font-size: 11px; }
 .poster .frame-dl { align-self: flex-start; margin-top: 6px; font-size: 12px; padding: 8px 14px; }
 .poster .frame-foot { grid-column: 1 / -1; margin: 0; }
 @media (max-width: 1100px) { .poster { grid-template-columns: 1fr; } .poster-kpis { grid-template-columns: repeat(3, 1fr); } }
@@ -841,3 +841,39 @@ details.dd[open] > summary { border-bottom: 1px solid var(--line); }
 .poster-title { font-size: clamp(36px, 3.6vw, 50px); }
 .pk b { font-size: 34px; }
 .pk { padding: 8px 0 4px; }
+
+/* =========================================================
+   v12 — poster with six panels; overview flow frame
+   ========================================================= */
+.poster-main { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: 10px; }
+.pm-hero { grid-column: span 2; }
+.pm-hero .fans { font-size: 11.5px; }
+.pm-panel, .pm-hero { padding: 9px 12px; }
+.pm-panel header { padding-bottom: 5px; margin-bottom: 5px; }
+.pm-panel h4 { font-size: 13px; }
+.pm-big { font-size: clamp(24px, 2.2vw, 30px); }
+.pm-label { font-size: 11.5px; min-height: 0; margin: 0 0 3px; line-height: 1.35; }
+.pm-panel .ctx-btn, .pm-hero .ctx-btn { padding: 2px 9px; font-size: 11px; margin-top: 4px; }
+.pm-panel header .fnum, .pm-hero header .fnum { width: 20px; height: 20px; font-size: 12px; }
+#frame-overview .frame-grid.n6 .fcell { min-height: 0; }
+@media (max-width: 1100px) { .poster-main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .poster-main { grid-template-columns: 1fr; } .pm-hero { grid-column: auto; } }
+
+.pm-panel header .ctx-btn { margin: 0 0 0 auto; padding: 3px 7px; }
+.pm-panel header .ctx-btn span { display: none; }
+.pm-stat { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.pm-stat .pm-big { white-space: nowrap; }
+.pm-stat .pm-label { margin: 0; }
+.poster { padding: 16px 18px 8px; }
+.poster-left { gap: 9px; }
+.poster-title { font-size: clamp(32px, 3.1vw, 44px); }
+.pk b { font-size: 30px; }
+.pk { padding: 6px 0 3px; }
+.pm-hero .ctx-btn { margin-top: 0; }
+
+.pm-flow { border: 1px dashed rgba(125,211,252,.35); border-radius: 16px; padding: 9px 12px; background: rgba(125,211,252,.05); }
+.pm-flow p { margin: 0 0 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 700; }
+.pm-flow ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.pm-flow li { font-size: 11.5px; color: var(--ink-2); display: flex; gap: 6px; line-height: 1.4; }
+.pm-flow li span { color: var(--accent); }
+@media (max-width: 760px) { .pm-flow { display: none; } }
