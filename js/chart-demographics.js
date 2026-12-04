@@ -1,3 +1,4 @@
+
 /* =========================================================
    Chapter 2 — linked heatmap (road user × age) and grouped
    bar chart (age × sex) with a snapping brush.
@@ -7,6 +8,7 @@
   const SEX = [{ key: "Female", tint: 0.45 }, { key: "Male", tint: 0 }];
   const sexColor = (s, g) => d3.interpolateRgb(VRU.groupByKey[g].color, "#ffffff")(s.tint);
 
+  /** Linked age heatmap and age-by-sex bars with a brush over age bands. */
   VRU.demographicsChart = function (heatEl, barEl) {
     const st = { metric: "share", sex: "all", group: "Pedestrian", ages: ["65-74", "75+"] };
     const fmtInt = d3.format(","), fmtPct = d3.format(".1f");
@@ -18,6 +20,7 @@
     const hsvg = d3.select(heatEl).append("svg").attr("role", "img").attr("aria-labelledby", "heat-title");
     const hg = hsvg.append("g");
 
+    /** Draw the road-user by age heatmap (cold = low, hot = high). */
     function drawHeat() {
       const groups = VRU.visibleGroups();
       if (!groups.some(g => g.key === st.group)) st.group = groups[0].key;
@@ -98,6 +101,7 @@
     drawSexLegend();
     d3.select("#bar-legend").selectAll("button").style("cursor", "default").attr("aria-pressed", null).attr("title", null);
 
+    /** Draw grouped bars by age and sex for the selected road user. */
     function drawBars() {
       const g = VRU.groupByKey[st.group];
       d3.select("#bar-title").text(`${g.label} by age and sex`);
@@ -150,13 +154,16 @@
       bsvg.attr("aria-label", `Grouped bar chart of ${g.label} admissions by age group and sex.`);
     }
     const agesIn = sel => VRU.AGES.filter(a => { const c = x0(a) + x0.bandwidth() / 2; return c >= sel[0] && c <= sel[1]; });
+    /** Align the brush to whole age bands. */
     function snap() {
       if (!st.ages.length) { gbrush.call(brush.move, null); return; }
       const a = st.ages[0], b = st.ages[st.ages.length - 1];
       const step = x0.step() * x0.paddingInner() / 2;
       gbrush.transition().duration(VRU.dur(250)).call(brush.move, [x0(a) - step, x0(b) + x0.bandwidth() + step]);
     }
+    /** Dim bars outside the brushed age range. */
     function styleBars() { gbars.selectAll("rect").style("opacity", v => st.ages.length && !st.ages.includes(v.age) ? 0.35 : 1); }
+    /** Describe the brushed selection in words. */
     function readout() {
       const g = VRU.groupByKey[st.group];
       const tot = sumCases(d => d.group === st.group && sexOk(d));
@@ -167,7 +174,9 @@
       el.html(`<b>${g.label} ${label}</b>: <b>${fmtInt(sel)}</b> cases, <b>${fmtPct(sel / tot * 100)}%</b> of all ${g.label.toLowerCase()}${st.sex === "all" ? "" : " (" + st.sex.toLowerCase() + ")"}.`);
     }
 
+    /** Select a road user and redraw both linked charts. */
     function select(key) { st.group = key; drawHeat(); drawBars(); }
+    /** Redraw this chart for the current size and filter state. */
     function update() { drawHeat(); drawBars(); }
 
     VRU.segmented(document.getElementById("heat-metric"), v => { st.metric = v; drawHeat(); });

@@ -1,3 +1,4 @@
+
 /* =========================================================
    hero-gl.js — WebGL hero (three.js).
    A night road where every light is 100 real hospital
@@ -18,6 +19,7 @@ const LANES = {               // lateral band (|offset| range) and speed per roa
   "Other":         { band: [0.25, 1.15], speed: 0.028, size: 0.14 }
 };
 
+/** Create the soft round texture used for each light. */
 function glow() {
   const c = document.createElement("canvas"); c.width = c.height = 64;
   const g = c.getContext("2d"), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
@@ -26,6 +28,7 @@ function glow() {
   return new THREE.CanvasTexture(c);
 }
 
+/** Build the WebGL road scene where each light represents 100 admissions. */
 function start(VRU) {
   const host = document.querySelector(".road-scene");
   if (!host || host.dataset.gl) return;
@@ -123,6 +126,7 @@ function start(VRU) {
   new ResizeObserver(resize).observe(host); resize();
 
   let last = performance.now(), raf = 0;
+  /** Advance the lights and camera and draw one frame. */
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     for (let i = 0; i < N; i++) {
@@ -137,6 +141,7 @@ function start(VRU) {
     if (!reduce) centre.material.dashSize = 0.7, centre.position.z = (now / 1000 * 1.2) % 1.6;
     renderer.render(scene, camera);
   }
+  /** Run the animation only while the scene is visible. */
   function loop() {
     cancelAnimationFrame(raf);
     const tick = now => { if (!running || !visible) return; frame(now); if (!reduce) raf = requestAnimationFrame(tick); };

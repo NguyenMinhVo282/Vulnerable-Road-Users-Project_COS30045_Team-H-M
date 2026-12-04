@@ -1,3 +1,4 @@
+
 /* =========================================================
    Chapter 1 — multi-series line chart with three measures
    (cases / index / YoY %), reporting breaks, COVID band,
@@ -11,6 +12,7 @@
     yoy:   { acc: d => d.yoy,   sub: "Year-on-year % change in admitted cases", axis: "YoY change (%)", fmt: v => (v > 0 ? "+" : "") + d3.format(".1f")(v) + "%", tick: v => (v > 0 ? "+" : "") + v + "%" }
   };
 
+  /** Chapter 1 line chart: count, index and year-on-year modes with reporting-break annotations. */
   VRU.trendsChart = function (el) {
     const st = { mode: "cases", hidden: new Set(), hl: [], notes: [], breaks: false };
     const root = d3.select(el);
@@ -30,10 +32,12 @@
     let first = true;
 
     const legendEl = document.getElementById("trend-legend");
+    /** Refresh the legend for the groups allowed by the global filter. */
     function drawLegend() {
       VRU.legend(legendEl, VRU.visibleGroups(), st.hidden, key => { st.hidden.has(key) ? st.hidden.delete(key) : st.hidden.add(key); update(); });
     }
 
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       drawLegend();
       const M = MODES[st.mode];

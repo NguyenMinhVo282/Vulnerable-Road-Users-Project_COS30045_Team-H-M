@@ -1,3 +1,4 @@
+
 /* =========================================================
    fx3d.js — depth effects that never distort data:
    · isometric "hospital ward" unit chart (1 cube = 1 bed)
@@ -7,6 +8,7 @@
 (function (VRU) {
   const DAYS = (Date.UTC(2022, 0, 1) - Date.UTC(2011, 0, 1)) / 864e5; // 4,018 days in 2011–2021
 
+  /** Average number of beds occupied per day over 2011-2021. */
   VRU.bedsPerDay = () => VRU.stats.totalBeds / DAYS;
 
   /* ---------- isometric ward ---------- */
@@ -53,6 +55,7 @@
     g.on("mousemove", (e, { d }) => VRU.tooltip.show(`<h5>${d.label}</h5>${VRU.ttRow("Beds on an average day", d.n)}${VRU.ttRow("Exact average", d3.format(".1f")(d.exact))}${VRU.ttRow("Share of all crash beds", d3.format(".1f")(d.exact / VRU.bedsPerDay() * 100) + "%")}`, e))
       .on("mouseenter", (e, { d }) => focus(d.key)).on("mouseleave", () => { focus(null); VRU.tooltip.hide(); });
 
+    /** Highlight one road user's cubes and legend row. */
     function focus(k) { g.style("opacity", it => !k || it.d.key === k ? 1 : 0.12); lg.classed("on", d => d.key === k); }
     const lg = d3.select(legendEl).selectAll("button").data(raw).join("button").attr("type", "button")
       .html(d => `<i class="lg-ico" style="color:${d.color}">${VRU.groupIcon(d.key)}</i><b>${d.n}</b><span>${d.label}</span>`)

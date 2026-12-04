@@ -1,3 +1,4 @@
+
 /* =========================================================
    main.js — boot screen, hash router with directional wipe
    transitions, sliding tab ink, section rail, keyboard
@@ -82,6 +83,7 @@
   /* ---------- section rail (dot navigation) ---------- */
   const rail = document.getElementById("rail");
   let railIO;
+  /** Create the dot navigation for the sections of the current tab. */
   function buildRail(tab) {
     if (railIO) railIO.disconnect();
     const panel = document.getElementById(tab);
@@ -102,6 +104,7 @@
 
   /* ---------- sliding tab ink ---------- */
   const ink = document.getElementById("tab-ink");
+  /** Slide the highlight under the active tab button. */
   function moveInk(btn) {
     ink.style.width = btn.offsetWidth + "px";
     ink.style.transform = `translateX(${btn.offsetLeft}px)`;
@@ -111,6 +114,7 @@
   const tabButtons = Array.from(document.querySelectorAll(".tabs [role=tab]"));
   const wipe = document.getElementById("wipe");
   let current = null;
+  /** Show one panel, build its charts on first visit and update navigation. */
   function render(tab) {
     TABS.forEach(t => { document.getElementById(t).hidden = t !== tab; });
     tabButtons.forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; if (on) moveInk(b); });
@@ -121,6 +125,7 @@
     VRU.tooltip.hide();
     document.title = `${document.getElementById("tab-" + tab).textContent} · Vulnerable Road Users in Australia`;
   }
+  /** Switch to a tab, with a transition between chapters. */
   function show(tab) {
     if (!TABS.includes(tab)) tab = "overview";
     if (tab === current) return;

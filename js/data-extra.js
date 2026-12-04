@@ -1,3 +1,4 @@
+
 /* =========================================================
    data-extra.js — supplementary datasets (Q4–Q7) built by
    scripts/build_extra_datasets.py with the same cleaning
@@ -30,6 +31,7 @@
   const stateGroup = ru => ru === "Pedestrian" || ru === "Pedal cyclist" || ru === "Motorcyclist" ? ru
     : ru.startsWith("Car driver") ? "Car occupants" : "Other";
 
+  /** Load the supplementary files (Q4-Q7, Q9, map boundaries) and aggregate them for the charts. */
   VRU.loadExtra = async function () {
     const [q4, q5, q6, q7, q9, geo] = await Promise.all([
       d3.csv("data/q4_counterparty.csv", d3.autoType),
@@ -83,6 +85,7 @@
     extraStats();
   };
 
+  /** Derive statistics for mechanism, season, remoteness, state and population views. */
   function extraStats() {
     const f = VRU.fmt, s = VRU.stats;
     const mech = (g, cp) => d3.sum(VRU.mech.filter(d => d.group === g && (!cp || d.cp === cp)), d => d.cases);
@@ -135,6 +138,7 @@
 
   // extend live validation with the supplementary datasets
   const baseValidate = VRU.validate;
+  /** Return [check, result, passed] rows that reconcile totals across the data files. */
   VRU.validate = function () {
     const rows = baseValidate();
     const t = VRU.stats.totalCases;

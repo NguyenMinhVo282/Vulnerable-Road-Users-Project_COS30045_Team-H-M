@@ -1,3 +1,4 @@
+
 /* =========================================================
    chart-depth.js — analytical depth:
    · Wilson 95% confidence intervals for fatality rates
@@ -16,8 +17,10 @@
     const half = (z * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n))) / den;
     return [Math.max(0, centre - half) * 100, Math.min(1, centre + half) * 100];
   };
+  /** Format a Wilson interval for display. */
   VRU.ciText = (k, n) => { const [lo, hi] = VRU.wilson(k, n); return `95% CI ${f2(lo)}–${f2(hi)}%`; };
 
+  /** Load age-by-severity data (Q8) and derive the related statistics. */
   VRU.loadDepth = async function () {
     const q8 = await d3.csv("data/q8_age_severity.csv", d3.autoType);
     VRU.raw.q8 = q8;
@@ -44,6 +47,7 @@
   VRU.ageSeverityChart = function (el) {
     const st = { metric: "avg", hidden: new Set(["Car passenger", "Other"]) };
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "agesev-title");
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const vis = VRU.GROUPS.filter(g => VRU.visibleGroups().includes(g));
       VRU.legend(document.getElementById("agesev-legend"), vis, st.hidden, k => { st.hidden.has(k) ? st.hidden.delete(k) : st.hidden.add(k); update(); });
@@ -92,6 +96,7 @@
   VRU.severityTrendChart = function (el) {
     const hidden = new Set(["Car passenger", "Other"]);
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "sevtrend-title");
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const vis = VRU.trends.filter(s => VRU.visibleGroups().some(g => g.key === s.key));
       VRU.legend(document.getElementById("sevtrend-legend"), vis, hidden, k => { hidden.has(k) ? hidden.delete(k) : hidden.add(k); update(); });

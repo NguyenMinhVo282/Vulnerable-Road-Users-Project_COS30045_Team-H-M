@@ -1,3 +1,4 @@
+
 /* =========================================================
    chart-extra.js — the deeper layers of the story:
    waffle · seasonal radial · state tile map · mechanism sankey ·
@@ -6,6 +7,7 @@
    ========================================================= */
 (function (VRU) {
   const fInt = d3.format(","), f1 = d3.format(".1f"), f2 = d3.format(".2f");
+  /** Transition duration; zero when the user prefers reduced motion. */
   const dur = ms => VRU.dur(ms);
   const width = (el, min = 320) => Math.max(min, el.clientWidth || 800);
   const visKeys = () => new Set(VRU.visibleGroups().map(g => g.key));
@@ -39,6 +41,7 @@
     const hidden = new Set(["Car passenger", "Other"]);
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-label", "Radial chart of monthly admissions indexed to each group's monthly average");
     const g = svg.append("g");
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const W = Math.min(width(el), 620), H = W, R = W / 2 - 46, r0 = R * 0.18;
       svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H).style("max-width", W + "px").style("margin", "0 auto");
@@ -111,6 +114,7 @@
       { key: "Car occupants", color: "#7b8eac" }, { key: "Motorcyclist", color: "#c38bf2" },
       { key: "Pedal cyclist", color: "#f6c343" }, { key: "Pedestrian", color: "#ff6f61" }];
 
+    /** Colour states by the selected measure and draw the legend and ACT callout. */
     function drawMap() {
       // Choropleth on ABS ASGS 2021 state boundaries, equal-area conic projection (preserves area for Australia).
       const W = width(mapEl, 300), H = Math.round(W * 0.86);
@@ -161,6 +165,7 @@
       lg.select(".hi").attr("class", "hi axis-title").attr("x", lx + lw).attr("y", ly + 20).attr("text-anchor", "end").text(M[st.metric].fmt(dm[dm.length - 1]) + (st.metric === "vruGrowth" ? "" : " High (hot)"));
       d3.select("#map-caption").text(M[st.metric].label + " · ABS ASGS 2021 boundaries, equal-area projection");
     }
+    /** Draw the yearly trend for the selected state. */
     function drawDetail() {
       const S = VRU.STATES.find(d => d.key === st.state);
       d3.select("#state-title").text(`${S.name}: admissions by road user`);
@@ -197,6 +202,7 @@
   VRU.sankeyChart = function (el) {
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "sankey-title");
     let focus = null;
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const W = width(el, 360), H = 460;
       const narrow = W < 640;
@@ -241,6 +247,7 @@
   VRU.shiftChart = function (el) {
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "shift-title");
     const ROWS = [{ k: "cases", l: "Share of admissions" }, { k: "beds", l: "Share of bed days" }, { k: "died", l: "Share of in-hospital deaths" }];
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const W = width(el, 360), m = { top: 10, right: 10, bottom: 26, left: 170 }, rowH = 58, H = m.top + m.bottom + ROWS.length * rowH;
       svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
@@ -271,6 +278,7 @@
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "bubble-title");
     const colorOf = ru => VRU.groupByKey[ru] ? VRU.groupByKey[ru].color : "#5f6b80";
     const catOf = ru => VRU.groupByKey[ru] ? VRU.groupByKey[ru].cat : "other";
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const W = width(el, 340), H = Math.min(520, Math.max(380, W * 0.55)), m = { top: 24, right: 30, bottom: 48, left: 58 }, w = W - m.left - m.right, h = H - m.top - m.bottom;
       svg.attr("viewBox", `0 0 ${W} ${H}`).attr("height", H);
@@ -317,6 +325,7 @@
     const AREA = [{ k: "Major Cities", c: "#eaf0fa", sym: d3.symbolCircle }, { k: "Regional", c: "#94a3b8", sym: d3.symbolSquare }, { k: "Remote", c: "#566178", sym: d3.symbolDiamond }];
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "remote-title");
     d3.select("#remote-legend").selectAll("span").data(AREA).join("span").html(d => `<svg class="sym" viewBox="-8 -8 16 16"><path d="${d3.symbol(d.sym, 90)()}" fill="${d.c}"/></svg>${d.k}`);
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const vis = visKeys(), groups = VRU.GROUPS.filter(g => vis.has(g.key));
       const W = width(el, 340), m = { top: 10, right: 30, bottom: 34, left: 140 }, rowH = 46, H = m.top + m.bottom + groups.length * rowH, w = W - m.left - m.right;
@@ -356,6 +365,7 @@
       { k: "avg", l: "Avg stay", fmt: v => f2(v) + " d", why: "How severe is a typical injury?" },
       { k: "fatal", l: "Fatality rate", fmt: v => f2(v) + "%", why: "How likely is an admission to end in death?" }
     ];
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const vis = visKeys();
       const rows = VRU.burden.filter(b => b.key !== "Other" && vis.has(b.key)).map(b => {

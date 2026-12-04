@@ -1,3 +1,4 @@
+
 """Validate the site palette: WCAG contrast on the page background and
 pairwise distinguishability under common colour-vision deficiencies
 (Machado, Oliveira & Fernandes 2009 simulation matrices, severity 1.0).
@@ -24,21 +25,26 @@ CVD = {
 }
 
 
+# Convert a hex colour to RGB values between 0 and 1.
 def rgb(h):
     h = h.lstrip("#"); return [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
 
 
+# Convert sRGB to linear light and back.
 def lin(c): return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
 def unlin(c): c = min(1, max(0, c)); return 12.92 * c if c <= 0.0031308 else 1.055 * c ** (1 / 2.4) - 0.055
 
 
+# Relative luminance of a colour.
 def lum(h): r, g, b = map(lin, rgb(h)); return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
 
+# WCAG contrast ratio between two colours.
 def contrast(a, b):
     la, lb = sorted([lum(a), lum(b)], reverse=True); return (la + 0.05) / (lb + 0.05)
 
 
+# Convert an sRGB triple to CIELAB.
 def lab(c):  # linear-ish sRGB triple (0-1, gamma) -> CIELAB
     r, g, b = map(lin, c)
     x = (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047
@@ -48,12 +54,14 @@ def lab(c):  # linear-ish sRGB triple (0-1, gamma) -> CIELAB
     return 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
 
 
+# Simulate a colour-vision deficiency with a transformation matrix.
 def simulate(h, m):
     r, g, b = map(lin, rgb(h))
     out = [m[i][0] * r + m[i][1] * g + m[i][2] * b for i in range(3)]
     return [unlin(v) for v in out]
 
 
+# Colour difference (Delta E) between two colours.
 def de(a, b): return math.dist(lab(a), lab(b))
 
 

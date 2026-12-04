@@ -1,3 +1,4 @@
+
 /* =========================================================
    data.js — loads the three KNIME outputs and derives every
    statistic shown on the site (nothing is hard-coded).
@@ -41,8 +42,11 @@ window.VRU = window.VRU || {};
   /* ---------- global state with simple pub/sub ---------- */
   const listeners = [];
   VRU.state = { filter: "all" };
+  /** Merge new global filter values and notify subscribers. */
   VRU.setState = patch => { Object.assign(VRU.state, patch); listeners.forEach(fn => fn(VRU.state)); };
+  /** Subscribe to global filter changes. */
   VRU.onState = fn => listeners.push(fn);
+  /** List the road-user groups allowed by the current filter. */
   VRU.visibleGroups = () => VRU.GROUPS.filter(g =>
     VRU.state.filter === "all" ? true : VRU.state.filter === "vru" ? g.cat === "vru" : g.cat === "car");
 
@@ -56,6 +60,7 @@ window.VRU = window.VRU || {};
     short: d3.format(".3~s")
   };
 
+  /** Load the KNIME outputs (Q1-Q3), reshape them per road-user group and derive headline statistics. */
   VRU.load = async function () {
     const num = d => (d === "" || d == null ? null : +d);
     const [q1, q2, q3] = await Promise.all([
@@ -92,6 +97,7 @@ window.VRU = window.VRU || {};
     return VRU;
   };
 
+  /** Calculate every statistic quoted on the page and format the text bound to [data-v] elements. */
   function computeStats() {
     const T = k => VRU.trends.find(t => t.key === k);
     const B = k => VRU.burden.find(b => b.key === k);

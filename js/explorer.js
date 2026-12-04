@@ -1,3 +1,4 @@
+
 /* =========================================================
    explorer.js — "Put yourself in the data" profile tool,
    plus the Method tab's data funnel and column chips.
@@ -14,6 +15,7 @@
     "Car passenger": '<path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="8" cy="17" r="1.8"/><circle cx="16" cy="17" r="1.8"/><path d="M13 11h3"/>'
   };
 
+  /** Profile tool: summarise admissions for a chosen road user, age, sex and area. */
   VRU.explorer = function () {
     const st = { user: "Pedestrian", age: "75+", sex: "Male", area: "Major Cities" };
     const groups = VRU.GROUPS.filter(g => g.key !== "Other");
@@ -44,6 +46,7 @@
     // age bars
     const abSvg = d3.select("#ex-agebars").append("svg").attr("role", "img");
 
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const g = VRU.groupByKey[st.user];
       d3.selectAll("#ex-user .ex-user").attr("aria-checked", d => String(d.key === st.user));
@@ -122,6 +125,7 @@
     g.append("text").attr("class", "fn-v").attr("x", lw + 14).attr("y", 31).text(d => `${fInt(d.v)} ${d.u}`);
   };
 
+  /** List which source columns are used and which are not. */
   VRU.columnChips = function (el) {
     const cols = [
       ["Calendar year", "Q1 trends"], ["Road user", "every chart"], ["Age group", "Q2 heatmap"], ["Sex", "Q2 bars"],

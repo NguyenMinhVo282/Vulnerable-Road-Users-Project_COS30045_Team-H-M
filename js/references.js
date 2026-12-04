@@ -1,3 +1,4 @@
+
 /* =========================================================
    references.js — Harvard (Australian) reference list, in-text
    citation helper, and the "Real-world context" article drawer.
@@ -56,6 +57,7 @@
     const inner = ks.map((k, i) => `<a class="cite" href="#ref-${k}" data-ref="${k}">${VRU.REFS[k].cite}${loc && i === ks.length - 1 ? ", " + loc : ""}</a>`).join("; ");
     return `<span class="cite-wrap">(${inner})</span>`;
   };
+  /** Format a reference list entry with its link. */
   VRU.harvard = k => { const r = VRU.REFS[k]; return `${r.text}${r.url ? `, &lt;<a href="${r.url}" target="_blank" rel="noopener">${r.url}</a>&gt;` : ""}.`; };
 
   /* Real-world context: articles that match each insight precisely */
@@ -161,8 +163,10 @@
     });
   };
 
+  /** Return the button that opens a context topic. */
   VRU.ctxButton = key => `<button type="button" class="ctx-btn" data-ctx="${key}">${VRU.icon("news")}<span>Real-world context</span></button>`;
 
+  /** Write the alphabetical reference list. */
   VRU.renderReferences = function (el) {
     const keys = Object.keys(VRU.REFS).sort((a, b) => VRU.REFS[a].text.replace(/<[^>]+>/g, "").localeCompare(VRU.REFS[b].text.replace(/<[^>]+>/g, "")));
     el.innerHTML = keys.map(k => `<li id="ref-${k}">${VRU.harvard(k)}</li>`).join("");

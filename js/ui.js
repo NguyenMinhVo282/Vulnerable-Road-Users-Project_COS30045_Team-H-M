@@ -1,3 +1,4 @@
+
 /* =========================================================
    ui.js — shared UI components: tooltip, segmented controls,
    legend chips, count-up, reveal, tables, text binding.
@@ -5,6 +6,7 @@
 (function (VRU) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   VRU.reduceMotion = reduceMotion;
+  /** Transition duration; zero when the user prefers reduced motion. */
   VRU.dur = ms => (reduceMotion ? 0 : ms);
 
   /* ---------- tooltip ---------- */
@@ -25,6 +27,7 @@
     },
     hide() { tip.classList.remove("show"); tip.setAttribute("aria-hidden", "true"); }
   };
+  /** Build one label/value row for the tooltip. */
   VRU.ttRow = (label, value, color) =>
     `<div class="tt-row"><span>${color ? `<i style="background:${color}"></i>` : ""}${label}</span><b>${value}</b></div>`;
 
@@ -78,6 +81,7 @@
       if (v != null) el.textContent = v;
     });
   };
+  /** Animate KPI numbers from zero to their computed value. */
   VRU.countUp = function () {
     document.querySelectorAll("[data-count]").forEach(el => {
       const target = VRU.stats[el.dataset.count], dec = +(el.dataset.decimals || 0);

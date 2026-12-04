@@ -1,3 +1,4 @@
+
 /* =========================================================
    icons.js — representative icons for every object on the site.
    Source: Tabler Icons v3.19.0 (MIT licence, https://tabler.io/icons).
@@ -25,6 +26,8 @@
 };
   // each road user gets the icon that literally depicts it
   VRU.GROUP_ICON = { "Pedestrian": "walk", "Pedal cyclist": "bike", "Motorcyclist": "motorbike", "Car driver": "steering-wheel", "Car passenger": "car", "Other": "bus", "Car occupants": "car" };
+  /** Return an inline SVG icon by name. */
   VRU.icon = (name, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${VRU.ICONS[name] || ""}</svg>`;
+  /** Return the icon that represents a road-user group. */
   VRU.groupIcon = (key, cls) => VRU.icon(VRU.GROUP_ICON[key] || "user", cls);
 })(window.VRU);

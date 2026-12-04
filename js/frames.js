@@ -1,3 +1,4 @@
+
 /* =========================================================
    frames.js — one-screen "Analysis Frame" per chapter, then
    Key takeaways and Recommendations (Harvard-cited), then the
@@ -19,6 +20,7 @@
     return `url(#${id})`;
   }
 
+  /** Compact line chart used inside the analysis frames. */
   function miniLines(el, series, { y0 = 0, ref = null, label = d => d.short, yfmt = d3.format("d"), xticks = null, xfmt = d3.format("d"), aria }) {
     const svg = mini(el).attr("aria-label", aria);
     const big = VB[0] > 400, m = { t: 10, r: big ? 100 : 62, b: big ? 24 : 18, l: big ? 40 : 30 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
@@ -39,6 +41,7 @@
     g.selectAll("text.e").data(ends).join("text").attr("class", "mini-lbl").attr("x", w + 4).attr("y", d => d.y).attr("dy", "0.35em").attr("fill", d => d.s.color).text(d => label(d.s));
   }
 
+  /** Compact horizontal bar chart used inside the analysis frames. */
   function miniBars(el, rows, { fmt, aria, zero = true }) {
     const svg = mini(el).attr("aria-label", aria);
     const m = { t: 6, r: 68, b: 4, l: 92 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
@@ -51,6 +54,7 @@
     g.selectAll("text.v").data(rows).join("text").attr("class", "mini-lbl v").attr("x", r => Math.max(x(r.v), x(0)) + 4).attr("y", r => y(r.k) + y.bandwidth() / 2).attr("dy", "0.35em").text(r => fmt(r.v));
   }
 
+  /** Compact heatmap used inside the analysis frames. */
   function miniHeat(el, rows, cols, cell, { aria, fmt }) {
     const svg = mini(el).attr("aria-label", aria);
     const m = { t: 14, r: 4, b: 2, l: 76 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
@@ -70,6 +74,7 @@
     });
   }
 
+  /** Compact 100% stacked bars used inside the analysis frames. */
   function miniStack(el, rows, segs, { aria }) {
     const svg = mini(el).attr("aria-label", aria);
     const m = { t: 18, r: 6, b: 2, l: 76 }, w = VB[0] - m.l - m.r, h = VB[1] - m.t - m.b;
@@ -90,6 +95,7 @@
     segs.forEach(s => { lg.append("rect").attr("x", lx).attr("y", -6).attr("width", 8).attr("height", 8).attr("rx", 2).attr("fill", s.c); lg.append("text").attr("class", "mini-lbl").attr("x", lx + 11).attr("y", 1).text(s.l); lx += 11 + s.l.length * 5.2 + 10; });
   }
 
+  /** Compact choropleth used in the overview frame. */
   function miniMap(el, { aria }) {
     const svg = mini(el).attr("aria-label", aria);
     const stats = Object.fromEntries(VRU.stateStats.map(s => [s.key, s]));
@@ -106,6 +112,7 @@
     });
   }
 
+  /** Compact flow diagram used in the demographics frame. */
   function miniSankey(el, groups, { aria }) {
     const svg = mini(el).attr("aria-label", aria);
     const links = VRU.mech.filter(d => groups.includes(d.group) && d.cases > 0).map(d => ({ source: d.group, target: d.cp, value: d.cases }));
@@ -126,6 +133,7 @@
     return rows.sort((a, b) => a.score - b.score || b.fatal - a.fatal);
   }
 
+  /** Large single-number panel with an icon. */
   function miniStat(el, { big, sub, icon, color, aria }) {
     d3.select(el).append("div").attr("class", "mini-stat").attr("role", "img").attr("aria-label", aria)
       .html(`<span class="ms-ico" style="color:${color}">${VRU.icon(icon)}</span><b style="color:${color}">${big}</b><span>${sub}</span>`);
@@ -135,6 +143,7 @@
   const G = k => VRU.groupByKey[k];
   const VRU3 = ["Pedestrian", "Pedal cyclist", "Motorcyclist"];
 
+  /** Content of each chapter frame: questions, answers and chart drawing functions. */
   function framesConfig() {
     const S = VRU.stats, T = VRU.text, C = VRU.cite;
     return {
@@ -211,6 +220,7 @@
     };
   }
 
+  /** Text, references and recommendations shown under each frame. */
   function takeawaysConfig() {
     const S = VRU.stats, T = VRU.text, C = VRU.cite;
     return {
@@ -343,6 +353,7 @@
     VRU.buildTakeaways(tab);
   };
 
+  /** Render the takeaway cards and the recommendation table for a tab. */
   VRU.buildTakeaways = function (tab) {
     const tk = takeawaysConfig()[tab];
     const hasFrame = !!document.getElementById("frame-" + tab);
@@ -384,6 +395,7 @@
     });
     start.replaceWith(wrap);
   };
+  /** Open one collapsible section and scroll to it. */
   VRU.openDeep = function (tab, idx) {
     const d = document.getElementById(`dd-${tab}-${idx}`);
     if (!d) return;

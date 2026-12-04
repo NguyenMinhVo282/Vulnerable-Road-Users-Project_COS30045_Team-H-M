@@ -1,3 +1,4 @@
+
 /* =========================================================
    Chapter 3 — three aligned panels sharing one row order:
    total bed days (bar) · average stay (dot) · fatality (lollipop).
@@ -10,12 +11,14 @@
     { key: "fatal", title: "In-hospital fatality", sub: "Deaths per 100 admissions", fmt: v => d3.format(".2f")(v) + "%", tick: v => v + "%", mark: "lollipop" }
   ];
 
+  /** Three aligned panels: total bed days, average stay and fatality, with a car-driver benchmark. */
   VRU.burdenChart = function (el) {
     const st = { sort: "avg", hl: null };
     const svg = d3.select(el).append("svg").attr("role", "img").attr("aria-labelledby", "burden-title");
     const root = svg.append("g");
     let first = true;
 
+    /** Redraw this chart for the current size and filter state. */
     function update() {
       const data = VRU.burden.filter(b => VRU.visibleGroups().includes(VRU.groupByKey[b.key]))
         .sort((a, b) => b[st.sort] - a[st.sort]);
@@ -108,6 +111,7 @@
           .text("car driver").transition(t).attr("x", rx);
       });
 
+      /** Emphasise the hovered road user in all panels. */
       function highlight() {
         root.selectAll("g.burden-row").classed("hl", d => st.hl === d.key)
           .style("opacity", d => st.hl && st.hl !== d.key ? 0.35 : 1);

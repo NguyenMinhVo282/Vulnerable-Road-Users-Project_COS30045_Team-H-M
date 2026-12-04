@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -9,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261214">
+  <link rel="stylesheet" href="css/style.css?v=20261216">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -497,7 +498,7 @@
           <p class="chapter-tag light">Method · About the data</p>
           <p class="bridge"><span class="lv-badge">Foundation · Trust</span>Every chapter rests on this page: where the data came from, how it was cleaned, the checks that re-run as you read, and what the data cannot tell you.</p>
           <h2>Where these numbers come from, and what they cannot tell you</h2>
-          <p class="lede">Every figure in this story is calculated live in the browser from three CSV files produced by a reproducible KNIME workflow. No chart value or headline statistic was typed in by hand. The checks below re-run in your browser every time the page loads.</p>
+          <p class="lede">This story uses a hybrid pipeline. The team's KNIME workflow produces the core tables (Q1–Q3); supplementary tables (Q4–Q8) are built with a Python script from the BITRE workbooks using matching cleaning rules; state population (Q9) comes from the ABS, and the map boundaries are an ABS GeoJSON file. Chart values are calculated in the browser from these files, and the checks below re-run every time this page loads.</p>
         </div>
       </div>
       <div class="wrap reveal">
@@ -561,26 +562,26 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap">COS30045 Data Visualisation · Swinburne University of Technology · Team H&amp;M · Data © BITRE, used under CC BY 4.0 · Built with D3.js v7</div></footer>
+  <footer class="site-footer"><div class="wrap">COS30045 Data Visualisation · Swinburne University of Technology · Team H&amp;M · Data © BITRE, used under CC BY 4.0 · Built with D3.js v7 · AI-assisted build (Claude Code), see docs/GENAI_PROMPTS.md</div></footer>
 
   <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true"></div>
 
-  <script src="js/vendor/d3.v7.9.0.min.js?v=20261214"></script>
-  <script src="js/vendor/d3-sankey.v0.12.3.min.js?v=20261214"></script>
-  <script src="js/data.js?v=20261214"></script>
-  <script src="js/icons.js?v=20261214"></script>
-  <script src="js/references.js?v=20261214"></script>
-  <script src="js/data-extra.js?v=20261214"></script>
-  <script src="js/ui.js?v=20261214"></script>
-  <script src="js/chart-trends.js?v=20261214"></script>
-  <script src="js/chart-demographics.js?v=20261214"></script>
-  <script src="js/chart-burden.js?v=20261214"></script>
-  <script src="js/chart-extra.js?v=20261214"></script>
-  <script src="js/chart-depth.js?v=20261214"></script>
-  <script src="js/explorer.js?v=20261214"></script>
-  <script src="js/fx3d.js?v=20261214"></script>
-  <script src="js/frames.js?v=20261214"></script>
-  <script type="module" src="js/hero-gl.js?v=20261214"></script>
-  <script src="js/main.js?v=20261214"></script>
+  <script src="js/vendor/d3.v7.9.0.min.js?v=20261216"></script>
+  <script src="js/vendor/d3-sankey.v0.12.3.min.js?v=20261216"></script>
+  <script src="js/data.js?v=20261216"></script>
+  <script src="js/icons.js?v=20261216"></script>
+  <script src="js/references.js?v=20261216"></script>
+  <script src="js/data-extra.js?v=20261216"></script>
+  <script src="js/ui.js?v=20261216"></script>
+  <script src="js/chart-trends.js?v=20261216"></script>
+  <script src="js/chart-demographics.js?v=20261216"></script>
+  <script src="js/chart-burden.js?v=20261216"></script>
+  <script src="js/chart-extra.js?v=20261216"></script>
+  <script src="js/chart-depth.js?v=20261216"></script>
+  <script src="js/explorer.js?v=20261216"></script>
+  <script src="js/fx3d.js?v=20261216"></script>
+  <script src="js/frames.js?v=20261216"></script>
+  <script type="module" src="js/hero-gl.js?v=20261216"></script>
+  <script src="js/main.js?v=20261216"></script>
 </body>
 </html>
