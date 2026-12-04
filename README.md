@@ -62,7 +62,11 @@ The analysis compares hospital bed days, average bed days per case and recorded 
 
 ## 3. Live Website
 
-**Website:** https://vru-australia.vercel.app
+**Website:** 
+
+Vercel: https://vru-australia.vercel.app
+
+Mercury: https://mercury.swin.edu.au/cos30045/s104775470/VRU/
 
 The website is organised into five main sections.
 
