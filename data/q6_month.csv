@@ -1,0 +1,133 @@
+Road user,Month,cases,bed_days,died
+Bus occupant,April,188.0,955,0.0
+Bus occupant,August,191.0,1030,1.0
+Bus occupant,December,215.0,1051,2.0
+Bus occupant,February,170.0,853,1.0
+Bus occupant,January,195.0,788,1.0
+Bus occupant,July,230.0,1262,1.0
+Bus occupant,June,230.0,1261,2.0
+Bus occupant,March,255.0,1185,3.0
+Bus occupant,May,246.0,1439,1.0
+Bus occupant,November,215.0,1070,1.0
+Bus occupant,October,251.0,1129,1.0
+Bus occupant,September,216.0,1038,4.0
+Car driver,April,10790.0,49132,48.0
+Car driver,August,11013.0,53970,58.0
+Car driver,December,12290.0,54903,52.0
+Car driver,February,10598.0,45816,46.0
+Car driver,January,10307.0,49605,68.0
+Car driver,July,11535.0,50226,43.0
+Car driver,June,11294.0,51492,77.0
+Car driver,March,11951.0,51343,55.0
+Car driver,May,11597.0,51421,71.0
+Car driver,November,11815.0,52153,59.0
+Car driver,October,11698.0,53600,53.0
+Car driver,September,10845.0,52056,40.0
+Car passenger,April,4538.0,20439,30.0
+Car passenger,August,4176.0,20884,26.0
+Car passenger,December,5057.0,22713,26.0
+Car passenger,February,4019.0,20931,35.0
+Car passenger,January,4778.0,21708,42.0
+Car passenger,July,4602.0,22055,22.0
+Car passenger,June,4192.0,19752,18.0
+Car passenger,March,4612.0,20905,39.0
+Car passenger,May,4195.0,21500,25.0
+Car passenger,November,4462.0,21871,22.0
+Car passenger,October,4761.0,23488,23.0
+Car passenger,September,4185.0,19741,28.0
+Car unknown position,April,711.0,5261,5.0
+Car unknown position,August,732.0,5699,2.0
+Car unknown position,December,732.0,4102,4.0
+Car unknown position,February,672.0,4220,2.0
+Car unknown position,January,781.0,4738,7.0
+Car unknown position,July,786.0,5015,3.0
+Car unknown position,June,739.0,4606,5.0
+Car unknown position,March,815.0,4538,4.0
+Car unknown position,May,735.0,4991,2.0
+Car unknown position,November,760.0,4407,3.0
+Car unknown position,October,704.0,4722,1.0
+Car unknown position,September,713.0,4773,6.0
+Heavy transport driver,April,356.0,2191,3.0
+Heavy transport driver,August,372.0,2526,3.0
+Heavy transport driver,December,416.0,2594,2.0
+Heavy transport driver,February,334.0,1553,1.0
+Heavy transport driver,January,345.0,2034,2.0
+Heavy transport driver,July,381.0,2269,0.0
+Heavy transport driver,June,336.0,2114,2.0
+Heavy transport driver,March,381.0,1980,2.0
+Heavy transport driver,May,434.0,2211,1.0
+Heavy transport driver,November,455.0,2805,0.0
+Heavy transport driver,October,433.0,2511,0.0
+Heavy transport driver,September,387.0,2268,0.0
+Heavy transport passenger,April,54.0,306,1.0
+Heavy transport passenger,August,42.0,342,0.0
+Heavy transport passenger,December,57.0,243,0.0
+Heavy transport passenger,February,55.0,474,0.0
+Heavy transport passenger,January,49.0,245,0.0
+Heavy transport passenger,July,45.0,302,0.0
+Heavy transport passenger,June,44.0,243,0.0
+Heavy transport passenger,March,45.0,295,0.0
+Heavy transport passenger,May,38.0,110,0.0
+Heavy transport passenger,November,49.0,190,0.0
+Heavy transport passenger,October,36.0,186,0.0
+Heavy transport passenger,September,40.0,218,0.0
+Heavy transport unknown position,April,31.0,200,1.0
+Heavy transport unknown position,August,27.0,173,1.0
+Heavy transport unknown position,December,47.0,269,0.0
+Heavy transport unknown position,February,35.0,266,0.0
+Heavy transport unknown position,January,44.0,159,1.0
+Heavy transport unknown position,July,46.0,306,0.0
+Heavy transport unknown position,June,38.0,172,0.0
+Heavy transport unknown position,March,38.0,191,0.0
+Heavy transport unknown position,May,35.0,473,0.0
+Heavy transport unknown position,November,38.0,149,0.0
+Heavy transport unknown position,October,35.0,381,0.0
+Heavy transport unknown position,September,33.0,257,0.0
+Motorcyclist,April,8173.0,42755,28.0
+Motorcyclist,August,7513.0,42305,27.0
+Motorcyclist,December,8034.0,45009,34.0
+Motorcyclist,February,7335.0,40519,26.0
+Motorcyclist,January,7425.0,38536,24.0
+Motorcyclist,July,7004.0,41599,23.0
+Motorcyclist,June,7157.0,38441,17.0
+Motorcyclist,March,8152.0,46789,26.0
+Motorcyclist,May,8053.0,44074,33.0
+Motorcyclist,November,8149.0,42905,37.0
+Motorcyclist,October,8057.0,40817,22.0
+Motorcyclist,September,7590.0,40353,23.0
+Pedal cyclist,April,6688.0,19881,9.0
+Pedal cyclist,August,5298.0,16099,5.0
+Pedal cyclist,December,6658.0,18563,12.0
+Pedal cyclist,February,6705.0,18292,20.0
+Pedal cyclist,January,6835.0,19814,15.0
+Pedal cyclist,July,4910.0,15590,7.0
+Pedal cyclist,June,5107.0,16443,10.0
+Pedal cyclist,March,7346.0,21428,10.0
+Pedal cyclist,May,6169.0,18503,11.0
+Pedal cyclist,November,6679.0,19755,9.0
+Pedal cyclist,October,7125.0,20275,11.0
+Pedal cyclist,September,5966.0,17858,5.0
+Pedestrian,April,2353.0,20045,44.0
+Pedestrian,August,2597.0,24798,56.0
+Pedestrian,December,2304.0,20736,51.0
+Pedestrian,February,2174.0,18140,52.0
+Pedestrian,January,1925.0,17905,38.0
+Pedestrian,July,2676.0,25193,40.0
+Pedestrian,June,2760.0,21159,55.0
+Pedestrian,March,2579.0,20228,56.0
+Pedestrian,May,2738.0,25307,47.0
+Pedestrian,November,2333.0,22240,38.0
+Pedestrian,October,2369.0,23498,38.0
+Pedestrian,September,2285.0,22931,46.0
+Pick-up truck or van occupant,April,244.0,1323,1.0
+Pick-up truck or van occupant,August,226.0,1384,2.0
+Pick-up truck or van occupant,December,272.0,1853,2.0
+Pick-up truck or van occupant,February,238.0,1003,0.0
+Pick-up truck or van occupant,January,253.0,1368,1.0
+Pick-up truck or van occupant,July,244.0,1376,1.0
+Pick-up truck or van occupant,June,225.0,1279,1.0
+Pick-up truck or van occupant,March,286.0,1368,1.0
+Pick-up truck or van occupant,May,245.0,1504,0.0
+Pick-up truck or van occupant,November,267.0,1929,4.0
+Pick-up truck or van occupant,October,257.0,1520,0.0
+Pick-up truck or van occupant,September,245.0,1548,2.0

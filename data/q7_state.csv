@@ -1,0 +1,697 @@
+state,year,road_user,cases,bed_days
+ACT,2011,Bus occupant,0,0
+ACT,2011,"Car driver, passenger or unknown position",198,923
+ACT,2011,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2011,Motorcyclist,144,649
+ACT,2011,Other or unknown,0,0
+ACT,2011,Pedal cyclist,149,429
+ACT,2011,Pedestrian,30,459
+ACT,2011,Pick-up truck or van occupant,0,0
+ACT,2012,Bus occupant,0,0
+ACT,2012,"Car driver, passenger or unknown position",237,991
+ACT,2012,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2012,Motorcyclist,144,523
+ACT,2012,Other or unknown,11,22
+ACT,2012,Pedal cyclist,173,527
+ACT,2012,Pedestrian,27,162
+ACT,2013,Bus occupant,0,0
+ACT,2013,"Car driver, passenger or unknown position",212,945
+ACT,2013,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2013,Motorcyclist,137,611
+ACT,2013,Other or unknown,5,42
+ACT,2013,Pedal cyclist,174,475
+ACT,2013,Pedestrian,33,357
+ACT,2013,Pick-up truck or van occupant,0,0
+ACT,2014,Bus occupant,0,0
+ACT,2014,"Car driver, passenger or unknown position",232,943
+ACT,2014,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2014,Motorcyclist,102,523
+ACT,2014,Other or unknown,0,0
+ACT,2014,Pedal cyclist,179,430
+ACT,2014,Pedestrian,20,111
+ACT,2015,Bus occupant,12,51
+ACT,2015,"Car driver, passenger or unknown position",275,1163
+ACT,2015,"Heavy transport driver, passenger or unknown position",6,6
+ACT,2015,Motorcyclist,145,703
+ACT,2015,Other or unknown,0,0
+ACT,2015,Pedal cyclist,222,665
+ACT,2015,Pedestrian,27,260
+ACT,2016,Bus occupant,0,0
+ACT,2016,"Car driver, passenger or unknown position",250,1163
+ACT,2016,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2016,Motorcyclist,147,627
+ACT,2016,Other or unknown,5,5
+ACT,2016,Pedal cyclist,215,513
+ACT,2016,Pedestrian,28,277
+ACT,2016,Pick-up truck or van occupant,0,0
+ACT,2017,Bus occupant,0,0
+ACT,2017,"Car driver, passenger or unknown position",250,1199
+ACT,2017,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2017,Motorcyclist,119,454
+ACT,2017,Other or unknown,0,0
+ACT,2017,Pedal cyclist,211,609
+ACT,2017,Pedestrian,34,291
+ACT,2017,Pick-up truck or van occupant,0,0
+ACT,2018,Bus occupant,0,0
+ACT,2018,"Car driver, passenger or unknown position",287,1210
+ACT,2018,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2018,Motorcyclist,161,1023
+ACT,2018,Other or unknown,9,41
+ACT,2018,Pedal cyclist,217,399
+ACT,2018,Pedestrian,24,228
+ACT,2018,Pick-up truck or van occupant,0,0
+ACT,2019,Bus occupant,0,0
+ACT,2019,"Car driver, passenger or unknown position",279,1077
+ACT,2019,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2019,Motorcyclist,136,908
+ACT,2019,Other or unknown,0,0
+ACT,2019,Pedal cyclist,218,664
+ACT,2019,Pedestrian,22,114
+ACT,2020,Bus occupant,0,0
+ACT,2020,"Car driver, passenger or unknown position",230,1251
+ACT,2020,"Heavy transport driver, passenger or unknown position",0,0
+ACT,2020,Motorcyclist,142,554
+ACT,2020,Other or unknown,12,115
+ACT,2020,Pedal cyclist,223,512
+ACT,2020,Pedestrian,14,68
+ACT,2020,Pick-up truck or van occupant,0,0
+ACT,2021,"Car driver, passenger or unknown position",234,1037
+ACT,2021,Motorcyclist,144,541
+ACT,2021,Other or unknown,0,0
+ACT,2021,Pedal cyclist,333,964
+ACT,2021,Pedestrian,22,190
+ACT,2021,Pick-up truck or van occupant,0,0
+NSW,2011,Bus occupant,90,370
+NSW,2011,"Car driver, passenger or unknown position",5285,23686
+NSW,2011,"Heavy transport driver, passenger or unknown position",161,736
+NSW,2011,Motorcyclist,2393,11863
+NSW,2011,Other or unknown,172,955
+NSW,2011,Pedal cyclist,1487,4222
+NSW,2011,Pedestrian,967,8340
+NSW,2011,Pick-up truck or van occupant,63,172
+NSW,2012,Bus occupant,91,423
+NSW,2012,"Car driver, passenger or unknown position",5423,22444
+NSW,2012,"Heavy transport driver, passenger or unknown position",142,681
+NSW,2012,Motorcyclist,2626,12860
+NSW,2012,Other or unknown,133,662
+NSW,2012,Pedal cyclist,1667,4631
+NSW,2012,Pedestrian,955,7785
+NSW,2012,Pick-up truck or van occupant,84,472
+NSW,2013,Bus occupant,82,441
+NSW,2013,"Car driver, passenger or unknown position",5585,20913
+NSW,2013,"Heavy transport driver, passenger or unknown position",127,563
+NSW,2013,Motorcyclist,2570,12130
+NSW,2013,Other or unknown,162,913
+NSW,2013,Pedal cyclist,1835,4961
+NSW,2013,Pedestrian,993,6819
+NSW,2013,Pick-up truck or van occupant,67,299
+NSW,2014,Bus occupant,107,628
+NSW,2014,"Car driver, passenger or unknown position",5319,20508
+NSW,2014,"Heavy transport driver, passenger or unknown position",145,664
+NSW,2014,Motorcyclist,2636,11079
+NSW,2014,Other or unknown,131,554
+NSW,2014,Pedal cyclist,1902,4999
+NSW,2014,Pedestrian,1000,7285
+NSW,2014,Pick-up truck or van occupant,73,323
+NSW,2015,Bus occupant,96,628
+NSW,2015,"Car driver, passenger or unknown position",5428,25378
+NSW,2015,"Heavy transport driver, passenger or unknown position",163,1139
+NSW,2015,Motorcyclist,2459,13849
+NSW,2015,Other or unknown,129,747
+NSW,2015,Pedal cyclist,1793,4896
+NSW,2015,Pedestrian,951,7378
+NSW,2015,Pick-up truck or van occupant,65,316
+NSW,2016,Bus occupant,114,526
+NSW,2016,"Car driver, passenger or unknown position",5639,25633
+NSW,2016,"Heavy transport driver, passenger or unknown position",133,1016
+NSW,2016,Motorcyclist,2648,16375
+NSW,2016,Other or unknown,134,853
+NSW,2016,Pedal cyclist,1775,5258
+NSW,2016,Pedestrian,964,10468
+NSW,2016,Pick-up truck or van occupant,67,220
+NSW,2017,Bus occupant,109,736
+NSW,2017,"Car driver, passenger or unknown position",5295,23955
+NSW,2017,"Heavy transport driver, passenger or unknown position",147,770
+NSW,2017,Motorcyclist,2526,16369
+NSW,2017,Other or unknown,137,1086
+NSW,2017,Pedal cyclist,1791,6632
+NSW,2017,Pedestrian,929,9657
+NSW,2017,Pick-up truck or van occupant,82,309
+NSW,2018,Bus occupant,92,522
+NSW,2018,"Car driver, passenger or unknown position",4469,26020
+NSW,2018,"Heavy transport driver, passenger or unknown position",151,1476
+NSW,2018,Motorcyclist,2347,14941
+NSW,2018,Other or unknown,163,1282
+NSW,2018,Pedal cyclist,1681,5765
+NSW,2018,Pedestrian,823,9316
+NSW,2018,Pick-up truck or van occupant,68,202
+NSW,2019,Bus occupant,97,357
+NSW,2019,"Car driver, passenger or unknown position",4397,26054
+NSW,2019,"Heavy transport driver, passenger or unknown position",127,1080
+NSW,2019,Motorcyclist,2565,16854
+NSW,2019,Other or unknown,168,2047
+NSW,2019,Pedal cyclist,1678,5724
+NSW,2019,Pedestrian,858,10676
+NSW,2019,Pick-up truck or van occupant,52,206
+NSW,2020,Bus occupant,64,434
+NSW,2020,"Car driver, passenger or unknown position",3924,23971
+NSW,2020,"Heavy transport driver, passenger or unknown position",125,780
+NSW,2020,Motorcyclist,2335,15262
+NSW,2020,Other or unknown,138,1434
+NSW,2020,Pedal cyclist,1950,7366
+NSW,2020,Pedestrian,660,8715
+NSW,2020,Pick-up truck or van occupant,78,409
+NSW,2021,Bus occupant,50,255
+NSW,2021,"Car driver, passenger or unknown position",3669,23489
+NSW,2021,"Heavy transport driver, passenger or unknown position",103,690
+NSW,2021,Motorcyclist,2253,13985
+NSW,2021,Other or unknown,164,1445
+NSW,2021,Pedal cyclist,2042,7091
+NSW,2021,Pedestrian,649,7740
+NSW,2021,Pick-up truck or van occupant,73,403
+NT,2011,Bus occupant,0,0
+NT,2011,"Car driver, passenger or unknown position",209,1515
+NT,2011,Motorcyclist,106,708
+NT,2011,Other or unknown,24,103
+NT,2011,Pedal cyclist,62,189
+NT,2011,Pedestrian,44,453
+NT,2011,Pick-up truck or van occupant,7,21
+NT,2012,Bus occupant,0,0
+NT,2012,"Car driver, passenger or unknown position",247,1358
+NT,2012,"Heavy transport driver, passenger or unknown position",7,18
+NT,2012,Motorcyclist,118,660
+NT,2012,Other or unknown,13,89
+NT,2012,Pedal cyclist,45,184
+NT,2012,Pedestrian,51,579
+NT,2012,Pick-up truck or van occupant,0,0
+NT,2013,Bus occupant,0,0
+NT,2013,"Car driver, passenger or unknown position",296,1820
+NT,2013,"Heavy transport driver, passenger or unknown position",0,0
+NT,2013,Motorcyclist,121,952
+NT,2013,Other or unknown,0,0
+NT,2013,Pedal cyclist,70,251
+NT,2013,Pedestrian,42,432
+NT,2013,Pick-up truck or van occupant,6,59
+NT,2014,Bus occupant,7,43
+NT,2014,"Car driver, passenger or unknown position",276,1331
+NT,2014,"Heavy transport driver, passenger or unknown position",5,51
+NT,2014,Motorcyclist,150,898
+NT,2014,Other or unknown,0,0
+NT,2014,Pedal cyclist,65,170
+NT,2014,Pedestrian,59,418
+NT,2014,Pick-up truck or van occupant,0,0
+NT,2015,Bus occupant,0,0
+NT,2015,"Car driver, passenger or unknown position",335,1607
+NT,2015,"Heavy transport driver, passenger or unknown position",0,0
+NT,2015,Motorcyclist,169,764
+NT,2015,Other or unknown,0,0
+NT,2015,Pedal cyclist,81,213
+NT,2015,Pedestrian,71,702
+NT,2015,Pick-up truck or van occupant,19,72
+NT,2016,Bus occupant,5,11
+NT,2016,"Car driver, passenger or unknown position",374,1821
+NT,2016,"Heavy transport driver, passenger or unknown position",5,11
+NT,2016,Motorcyclist,151,720
+NT,2016,Other or unknown,6,21
+NT,2016,Pedal cyclist,70,171
+NT,2016,Pedestrian,59,743
+NT,2016,Pick-up truck or van occupant,12,152
+NT,2017,"Car driver, passenger or unknown position",366,2091
+NT,2017,"Heavy transport driver, passenger or unknown position",7,44
+NT,2017,Motorcyclist,149,881
+NT,2017,Other or unknown,9,60
+NT,2017,Pedal cyclist,74,196
+NT,2017,Pedestrian,79,634
+NT,2017,Pick-up truck or van occupant,0,0
+NT,2018,Bus occupant,0,0
+NT,2018,"Car driver, passenger or unknown position",488,3073
+NT,2018,"Heavy transport driver, passenger or unknown position",0,0
+NT,2018,Motorcyclist,169,1028
+NT,2018,Other or unknown,7,189
+NT,2018,Pedal cyclist,71,244
+NT,2018,Pedestrian,73,584
+NT,2018,Pick-up truck or van occupant,7,9
+NT,2019,Bus occupant,0,0
+NT,2019,"Car driver, passenger or unknown position",347,1866
+NT,2019,"Heavy transport driver, passenger or unknown position",0,0
+NT,2019,Motorcyclist,153,780
+NT,2019,Other or unknown,17,214
+NT,2019,Pedal cyclist,84,420
+NT,2019,Pedestrian,38,409
+NT,2019,Pick-up truck or van occupant,7,56
+NT,2020,Bus occupant,0,0
+NT,2020,"Car driver, passenger or unknown position",385,1815
+NT,2020,"Heavy transport driver, passenger or unknown position",6,19
+NT,2020,Motorcyclist,195,647
+NT,2020,Other or unknown,23,110
+NT,2020,Pedal cyclist,108,265
+NT,2020,Pedestrian,56,530
+NT,2020,Pick-up truck or van occupant,0,0
+NT,2021,Bus occupant,5,8
+NT,2021,"Car driver, passenger or unknown position",362,2518
+NT,2021,"Heavy transport driver, passenger or unknown position",0,0
+NT,2021,Motorcyclist,157,640
+NT,2021,Other or unknown,8,124
+NT,2021,Pedal cyclist,92,215
+NT,2021,Pedestrian,58,383
+NT,2021,Pick-up truck or van occupant,9,17
+Qld,2011,Bus occupant,29,77
+Qld,2011,"Car driver, passenger or unknown position",2768,12970
+Qld,2011,"Heavy transport driver, passenger or unknown position",162,776
+Qld,2011,Motorcyclist,1781,8354
+Qld,2011,Other or unknown,143,597
+Qld,2011,Pedal cyclist,955,2841
+Qld,2011,Pedestrian,443,2683
+Qld,2011,Pick-up truck or van occupant,41,235
+Qld,2012,Bus occupant,33,100
+Qld,2012,"Car driver, passenger or unknown position",3199,14240
+Qld,2012,"Heavy transport driver, passenger or unknown position",146,662
+Qld,2012,Motorcyclist,1776,8547
+Qld,2012,Other or unknown,138,740
+Qld,2012,Pedal cyclist,1054,3053
+Qld,2012,Pedestrian,416,2850
+Qld,2012,Pick-up truck or van occupant,51,222
+Qld,2013,Bus occupant,37,143
+Qld,2013,"Car driver, passenger or unknown position",3658,12494
+Qld,2013,"Heavy transport driver, passenger or unknown position",165,719
+Qld,2013,Motorcyclist,2047,8925
+Qld,2013,Other or unknown,140,509
+Qld,2013,Pedal cyclist,1321,3517
+Qld,2013,Pedestrian,400,2446
+Qld,2013,Pick-up truck or van occupant,53,266
+Qld,2014,Bus occupant,49,292
+Qld,2014,"Car driver, passenger or unknown position",3580,12875
+Qld,2014,"Heavy transport driver, passenger or unknown position",146,882
+Qld,2014,Motorcyclist,2070,8517
+Qld,2014,Other or unknown,134,408
+Qld,2014,Pedal cyclist,1333,3497
+Qld,2014,Pedestrian,372,2377
+Qld,2014,Pick-up truck or van occupant,41,168
+Qld,2015,Bus occupant,40,141
+Qld,2015,"Car driver, passenger or unknown position",4013,15668
+Qld,2015,"Heavy transport driver, passenger or unknown position",141,828
+Qld,2015,Motorcyclist,2144,10155
+Qld,2015,Other or unknown,113,612
+Qld,2015,Pedal cyclist,1378,3660
+Qld,2015,Pedestrian,427,2825
+Qld,2015,Pick-up truck or van occupant,50,381
+Qld,2016,Bus occupant,41,402
+Qld,2016,"Car driver, passenger or unknown position",4260,17819
+Qld,2016,"Heavy transport driver, passenger or unknown position",142,852
+Qld,2016,Motorcyclist,2159,12016
+Qld,2016,Other or unknown,146,887
+Qld,2016,Pedal cyclist,1442,3920
+Qld,2016,Pedestrian,455,3419
+Qld,2016,Pick-up truck or van occupant,57,502
+Qld,2017,Bus occupant,28,175
+Qld,2017,"Car driver, passenger or unknown position",4559,18461
+Qld,2017,"Heavy transport driver, passenger or unknown position",170,1082
+Qld,2017,Motorcyclist,2208,11175
+Qld,2017,Other or unknown,135,886
+Qld,2017,Pedal cyclist,1542,4061
+Qld,2017,Pedestrian,439,3834
+Qld,2017,Pick-up truck or van occupant,53,190
+Qld,2018,Bus occupant,37,95
+Qld,2018,"Car driver, passenger or unknown position",4823,18616
+Qld,2018,"Heavy transport driver, passenger or unknown position",163,937
+Qld,2018,Motorcyclist,2320,10780
+Qld,2018,Other or unknown,131,690
+Qld,2018,Pedal cyclist,1408,4045
+Qld,2018,Pedestrian,430,3108
+Qld,2018,Pick-up truck or van occupant,69,568
+Qld,2019,Bus occupant,39,146
+Qld,2019,"Car driver, passenger or unknown position",4829,17647
+Qld,2019,"Heavy transport driver, passenger or unknown position",165,841
+Qld,2019,Motorcyclist,2322,12608
+Qld,2019,Other or unknown,120,641
+Qld,2019,Pedal cyclist,1531,4242
+Qld,2019,Pedestrian,444,3718
+Qld,2019,Pick-up truck or van occupant,65,346
+Qld,2020,Bus occupant,22,35
+Qld,2020,"Car driver, passenger or unknown position",4836,16554
+Qld,2020,"Heavy transport driver, passenger or unknown position",171,1029
+Qld,2020,Motorcyclist,2447,11306
+Qld,2020,Other or unknown,142,804
+Qld,2020,Pedal cyclist,1684,4710
+Qld,2020,Pedestrian,414,3032
+Qld,2020,Pick-up truck or van occupant,85,380
+Qld,2021,Bus occupant,38,105
+Qld,2021,"Car driver, passenger or unknown position",5471,18802
+Qld,2021,"Heavy transport driver, passenger or unknown position",144,634
+Qld,2021,Motorcyclist,2598,12076
+Qld,2021,Other or unknown,152,861
+Qld,2021,Pedal cyclist,1504,4776
+Qld,2021,Pedestrian,448,3191
+Qld,2021,Pick-up truck or van occupant,92,444
+SA,2011,Bus occupant,14,72
+SA,2011,"Car driver, passenger or unknown position",1255,5975
+SA,2011,"Heavy transport driver, passenger or unknown position",28,85
+SA,2011,Motorcyclist,460,2798
+SA,2011,Other or unknown,0,0
+SA,2011,Pedal cyclist,379,1319
+SA,2011,Pedestrian,176,1632
+SA,2011,Pick-up truck or van occupant,11,35
+SA,2012,Bus occupant,8,27
+SA,2012,"Car driver, passenger or unknown position",1133,6579
+SA,2012,"Heavy transport driver, passenger or unknown position",31,90
+SA,2012,Motorcyclist,451,2479
+SA,2012,Other or unknown,61,178
+SA,2012,Pedal cyclist,401,1471
+SA,2012,Pedestrian,196,1515
+SA,2012,Pick-up truck or van occupant,10,10
+SA,2013,Bus occupant,16,58
+SA,2013,"Car driver, passenger or unknown position",1106,5513
+SA,2013,"Heavy transport driver, passenger or unknown position",25,202
+SA,2013,Motorcyclist,455,2718
+SA,2013,Other or unknown,27,77
+SA,2013,Pedal cyclist,400,1412
+SA,2013,Pedestrian,172,1497
+SA,2013,Pick-up truck or van occupant,20,94
+SA,2014,Bus occupant,8,28
+SA,2014,"Car driver, passenger or unknown position",1066,5217
+SA,2014,"Heavy transport driver, passenger or unknown position",35,112
+SA,2014,Motorcyclist,557,2370
+SA,2014,Other or unknown,16,51
+SA,2014,Pedal cyclist,494,1508
+SA,2014,Pedestrian,162,1721
+SA,2014,Pick-up truck or van occupant,26,71
+SA,2015,Bus occupant,6,15
+SA,2015,"Car driver, passenger or unknown position",1193,5571
+SA,2015,"Heavy transport driver, passenger or unknown position",17,40
+SA,2015,Motorcyclist,549,3009
+SA,2015,Other or unknown,32,116
+SA,2015,Pedal cyclist,517,1342
+SA,2015,Pedestrian,121,922
+SA,2015,Pick-up truck or van occupant,12,96
+SA,2016,Bus occupant,14,71
+SA,2016,"Car driver, passenger or unknown position",1292,6641
+SA,2016,"Heavy transport driver, passenger or unknown position",39,254
+SA,2016,Motorcyclist,546,2902
+SA,2016,Other or unknown,46,168
+SA,2016,Pedal cyclist,527,1417
+SA,2016,Pedestrian,168,1657
+SA,2016,Pick-up truck or van occupant,22,85
+SA,2017,Bus occupant,15,44
+SA,2017,"Car driver, passenger or unknown position",1151,6903
+SA,2017,"Heavy transport driver, passenger or unknown position",31,102
+SA,2017,Motorcyclist,531,3244
+SA,2017,Other or unknown,55,525
+SA,2017,Pedal cyclist,469,1305
+SA,2017,Pedestrian,127,1551
+SA,2017,Pick-up truck or van occupant,15,105
+SA,2018,Bus occupant,9,86
+SA,2018,"Car driver, passenger or unknown position",1190,5760
+SA,2018,"Heavy transport driver, passenger or unknown position",20,195
+SA,2018,Motorcyclist,559,3160
+SA,2018,Other or unknown,51,202
+SA,2018,Pedal cyclist,496,1716
+SA,2018,Pedestrian,148,1288
+SA,2018,Pick-up truck or van occupant,8,204
+SA,2019,Bus occupant,14,36
+SA,2019,"Car driver, passenger or unknown position",1075,5062
+SA,2019,"Heavy transport driver, passenger or unknown position",44,82
+SA,2019,Motorcyclist,562,2306
+SA,2019,Other or unknown,23,155
+SA,2019,Pedal cyclist,526,1563
+SA,2019,Pedestrian,167,1342
+SA,2019,Pick-up truck or van occupant,9,143
+SA,2020,Bus occupant,23,56
+SA,2020,"Car driver, passenger or unknown position",1089,5935
+SA,2020,"Heavy transport driver, passenger or unknown position",29,139
+SA,2020,Motorcyclist,583,2964
+SA,2020,Other or unknown,32,91
+SA,2020,Pedal cyclist,593,1763
+SA,2020,Pedestrian,131,1130
+SA,2020,Pick-up truck or van occupant,23,102
+SA,2021,Bus occupant,14,42
+SA,2021,"Car driver, passenger or unknown position",1231,5579
+SA,2021,"Heavy transport driver, passenger or unknown position",26,85
+SA,2021,Motorcyclist,556,2594
+SA,2021,Other or unknown,40,205
+SA,2021,Pedal cyclist,577,1813
+SA,2021,Pedestrian,172,1510
+SA,2021,Pick-up truck or van occupant,16,24
+Tas,2011,Bus occupant,0,0
+Tas,2011,"Car driver, passenger or unknown position",225,1575
+Tas,2011,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2011,Motorcyclist,129,855
+Tas,2011,Other or unknown,0,0
+Tas,2011,Pedal cyclist,73,174
+Tas,2011,Pedestrian,45,347
+Tas,2011,Pick-up truck or van occupant,0,0
+Tas,2012,Bus occupant,0,0
+Tas,2012,"Car driver, passenger or unknown position",245,1520
+Tas,2012,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2012,Motorcyclist,124,618
+Tas,2012,Other or unknown,7,10
+Tas,2012,Pedal cyclist,91,200
+Tas,2012,Pedestrian,51,434
+Tas,2012,Pick-up truck or van occupant,0,0
+Tas,2013,Bus occupant,0,0
+Tas,2013,"Car driver, passenger or unknown position",265,1348
+Tas,2013,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2013,Motorcyclist,149,628
+Tas,2013,Other or unknown,9,81
+Tas,2013,Pedal cyclist,94,298
+Tas,2013,Pedestrian,43,483
+Tas,2013,Pick-up truck or van occupant,0,0
+Tas,2014,Bus occupant,0,0
+Tas,2014,"Car driver, passenger or unknown position",261,1381
+Tas,2014,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2014,Motorcyclist,204,787
+Tas,2014,Other or unknown,9,20
+Tas,2014,Pedal cyclist,111,357
+Tas,2014,Pedestrian,45,284
+Tas,2014,Pick-up truck or van occupant,0,0
+Tas,2015,Bus occupant,0,0
+Tas,2015,"Car driver, passenger or unknown position",325,1674
+Tas,2015,"Heavy transport driver, passenger or unknown position",8,33
+Tas,2015,Motorcyclist,197,809
+Tas,2015,Other or unknown,9,65
+Tas,2015,Pedal cyclist,93,344
+Tas,2015,Pedestrian,35,450
+Tas,2015,Pick-up truck or van occupant,0,0
+Tas,2016,Bus occupant,0,0
+Tas,2016,"Car driver, passenger or unknown position",310,2040
+Tas,2016,"Heavy transport driver, passenger or unknown position",8,70
+Tas,2016,Motorcyclist,171,1096
+Tas,2016,Other or unknown,15,224
+Tas,2016,Pedal cyclist,96,176
+Tas,2016,Pedestrian,41,213
+Tas,2016,Pick-up truck or van occupant,5,90
+Tas,2017,Bus occupant,0,0
+Tas,2017,"Car driver, passenger or unknown position",310,1854
+Tas,2017,"Heavy transport driver, passenger or unknown position",5,53
+Tas,2017,Motorcyclist,169,1044
+Tas,2017,Other or unknown,8,65
+Tas,2017,Pedal cyclist,107,626
+Tas,2017,Pedestrian,34,313
+Tas,2017,Pick-up truck or van occupant,0,0
+Tas,2018,Bus occupant,0,0
+Tas,2018,"Car driver, passenger or unknown position",404,2258
+Tas,2018,"Heavy transport driver, passenger or unknown position",8,82
+Tas,2018,Motorcyclist,171,936
+Tas,2018,Other or unknown,15,115
+Tas,2018,Pedal cyclist,109,340
+Tas,2018,Pedestrian,59,765
+Tas,2018,Pick-up truck or van occupant,5,62
+Tas,2019,Bus occupant,0,0
+Tas,2019,"Car driver, passenger or unknown position",344,1756
+Tas,2019,"Heavy transport driver, passenger or unknown position",9,149
+Tas,2019,Motorcyclist,148,1026
+Tas,2019,Other or unknown,11,105
+Tas,2019,Pedal cyclist,121,252
+Tas,2019,Pedestrian,53,508
+Tas,2019,Pick-up truck or van occupant,0,0
+Tas,2020,Bus occupant,0,0
+Tas,2020,"Car driver, passenger or unknown position",378,1939
+Tas,2020,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2020,Motorcyclist,192,717
+Tas,2020,Other or unknown,12,45
+Tas,2020,Pedal cyclist,133,335
+Tas,2020,Pedestrian,36,286
+Tas,2020,Pick-up truck or van occupant,7,15
+Tas,2021,Bus occupant,0,0
+Tas,2021,"Car driver, passenger or unknown position",399,2749
+Tas,2021,"Heavy transport driver, passenger or unknown position",0,0
+Tas,2021,Motorcyclist,198,1116
+Tas,2021,Other or unknown,8,41
+Tas,2021,Pedal cyclist,118,687
+Tas,2021,Pedestrian,46,202
+Tas,2021,Pick-up truck or van occupant,13,17
+Vic,2011,Bus occupant,39,62
+Vic,2011,"Car driver, passenger or unknown position",4861,17151
+Vic,2011,"Heavy transport driver, passenger or unknown position",156,632
+Vic,2011,Motorcyclist,1622,6525
+Vic,2011,Other or unknown,151,498
+Vic,2011,Pedal cyclist,1687,4174
+Vic,2011,Pedestrian,739,4677
+Vic,2011,Pick-up truck or van occupant,71,205
+Vic,2012,Bus occupant,33,148
+Vic,2012,"Car driver, passenger or unknown position",4062,14857
+Vic,2012,"Heavy transport driver, passenger or unknown position",116,529
+Vic,2012,Motorcyclist,1505,6109
+Vic,2012,Other or unknown,103,442
+Vic,2012,Pedal cyclist,1530,3865
+Vic,2012,Pedestrian,675,3845
+Vic,2012,Pick-up truck or van occupant,74,450
+Vic,2013,Bus occupant,45,175
+Vic,2013,"Car driver, passenger or unknown position",3689,13552
+Vic,2013,"Heavy transport driver, passenger or unknown position",103,558
+Vic,2013,Motorcyclist,1521,5998
+Vic,2013,Other or unknown,118,480
+Vic,2013,Pedal cyclist,1583,3944
+Vic,2013,Pedestrian,673,4071
+Vic,2013,Pick-up truck or van occupant,52,288
+Vic,2014,Bus occupant,57,284
+Vic,2014,"Car driver, passenger or unknown position",4070,13176
+Vic,2014,"Heavy transport driver, passenger or unknown position",107,609
+Vic,2014,Motorcyclist,1654,6257
+Vic,2014,Other or unknown,115,400
+Vic,2014,Pedal cyclist,1819,4236
+Vic,2014,Pedestrian,643,3741
+Vic,2014,Pick-up truck or van occupant,58,322
+Vic,2015,Bus occupant,60,473
+Vic,2015,"Car driver, passenger or unknown position",4558,25027
+Vic,2015,"Heavy transport driver, passenger or unknown position",107,504
+Vic,2015,Motorcyclist,1694,9946
+Vic,2015,Other or unknown,122,607
+Vic,2015,Pedal cyclist,1894,5517
+Vic,2015,Pedestrian,700,7649
+Vic,2015,Pick-up truck or van occupant,63,349
+Vic,2016,Bus occupant,63,625
+Vic,2016,"Car driver, passenger or unknown position",5324,33708
+Vic,2016,"Heavy transport driver, passenger or unknown position",110,1113
+Vic,2016,Motorcyclist,1806,12516
+Vic,2016,Other or unknown,173,1259
+Vic,2016,Pedal cyclist,2008,6608
+Vic,2016,Pedestrian,800,11119
+Vic,2016,Pick-up truck or van occupant,76,830
+Vic,2017,Bus occupant,73,429
+Vic,2017,"Car driver, passenger or unknown position",5528,28924
+Vic,2017,"Heavy transport driver, passenger or unknown position",126,764
+Vic,2017,Motorcyclist,1979,13406
+Vic,2017,Other or unknown,146,951
+Vic,2017,Pedal cyclist,2089,6055
+Vic,2017,Pedestrian,786,12837
+Vic,2017,Pick-up truck or van occupant,67,688
+Vic,2018,Bus occupant,73,542
+Vic,2018,"Car driver, passenger or unknown position",6099,31404
+Vic,2018,"Heavy transport driver, passenger or unknown position",143,633
+Vic,2018,Motorcyclist,1944,14361
+Vic,2018,Other or unknown,150,1449
+Vic,2018,Pedal cyclist,2144,6179
+Vic,2018,Pedestrian,830,8808
+Vic,2018,Pick-up truck or van occupant,70,468
+Vic,2019,Bus occupant,67,191
+Vic,2019,"Car driver, passenger or unknown position",5996,28974
+Vic,2019,"Heavy transport driver, passenger or unknown position",122,900
+Vic,2019,Motorcyclist,1939,13405
+Vic,2019,Other or unknown,169,998
+Vic,2019,Pedal cyclist,2215,7341
+Vic,2019,Pedestrian,815,8816
+Vic,2019,Pick-up truck or van occupant,69,384
+Vic,2020,Bus occupant,34,191
+Vic,2020,"Car driver, passenger or unknown position",4661,23007
+Vic,2020,"Heavy transport driver, passenger or unknown position",103,824
+Vic,2020,Motorcyclist,1682,9858
+Vic,2020,Other or unknown,144,800
+Vic,2020,Pedal cyclist,2645,6669
+Vic,2020,Pedestrian,558,6214
+Vic,2020,Pick-up truck or van occupant,57,374
+Vic,2021,Bus occupant,37,287
+Vic,2021,"Car driver, passenger or unknown position",5402,24726
+Vic,2021,"Heavy transport driver, passenger or unknown position",136,1206
+Vic,2021,Motorcyclist,1967,11727
+Vic,2021,Other or unknown,135,938
+Vic,2021,Pedal cyclist,2695,7881
+Vic,2021,Pedestrian,682,7322
+Vic,2021,Pick-up truck or van occupant,76,612
+WA,2011,Bus occupant,26,72
+WA,2011,"Car driver, passenger or unknown position",1616,8277
+WA,2011,"Heavy transport driver, passenger or unknown position",45,255
+WA,2011,Motorcyclist,867,5545
+WA,2011,Other or unknown,70,285
+WA,2011,Pedal cyclist,530,1685
+WA,2011,Pedestrian,261,1910
+WA,2011,Pick-up truck or van occupant,27,456
+WA,2012,Bus occupant,24,100
+WA,2012,"Car driver, passenger or unknown position",1568,8384
+WA,2012,"Heavy transport driver, passenger or unknown position",50,334
+WA,2012,Motorcyclist,909,5388
+WA,2012,Other or unknown,88,325
+WA,2012,Pedal cyclist,587,1569
+WA,2012,Pedestrian,242,1649
+WA,2012,Pick-up truck or van occupant,25,150
+WA,2013,Bus occupant,30,113
+WA,2013,"Car driver, passenger or unknown position",1452,7082
+WA,2013,"Heavy transport driver, passenger or unknown position",40,342
+WA,2013,Motorcyclist,958,5298
+WA,2013,Other or unknown,56,251
+WA,2013,Pedal cyclist,675,2203
+WA,2013,Pedestrian,245,1696
+WA,2013,Pick-up truck or van occupant,19,241
+WA,2014,Bus occupant,29,96
+WA,2014,"Car driver, passenger or unknown position",1282,7032
+WA,2014,"Heavy transport driver, passenger or unknown position",35,209
+WA,2014,Motorcyclist,865,5326
+WA,2014,Other or unknown,69,247
+WA,2014,Pedal cyclist,657,2026
+WA,2014,Pedestrian,198,1582
+WA,2014,Pick-up truck or van occupant,19,71
+WA,2015,Bus occupant,13,100
+WA,2015,"Car driver, passenger or unknown position",1372,8942
+WA,2015,"Heavy transport driver, passenger or unknown position",33,261
+WA,2015,Motorcyclist,842,5135
+WA,2015,Other or unknown,70,225
+WA,2015,Pedal cyclist,621,1963
+WA,2015,Pedestrian,204,1714
+WA,2015,Pick-up truck or van occupant,8,29
+WA,2016,Bus occupant,21,107
+WA,2016,"Car driver, passenger or unknown position",1252,10058
+WA,2016,"Heavy transport driver, passenger or unknown position",34,444
+WA,2016,Motorcyclist,802,6338
+WA,2016,Other or unknown,68,412
+WA,2016,Pedal cyclist,652,2264
+WA,2016,Pedestrian,166,2012
+WA,2016,Pick-up truck or van occupant,36,267
+WA,2017,Bus occupant,15,56
+WA,2017,"Car driver, passenger or unknown position",1277,9231
+WA,2017,"Heavy transport driver, passenger or unknown position",29,172
+WA,2017,Motorcyclist,931,5439
+WA,2017,Other or unknown,87,303
+WA,2017,Pedal cyclist,637,1746
+WA,2017,Pedestrian,194,1876
+WA,2017,Pick-up truck or van occupant,25,337
+WA,2018,Bus occupant,12,99
+WA,2018,"Car driver, passenger or unknown position",1485,6987
+WA,2018,"Heavy transport driver, passenger or unknown position",46,157
+WA,2018,Motorcyclist,788,4155
+WA,2018,Other or unknown,60,298
+WA,2018,Pedal cyclist,665,1678
+WA,2018,Pedestrian,189,1588
+WA,2018,Pick-up truck or van occupant,29,118
+WA,2019,Bus occupant,16,74
+WA,2019,"Car driver, passenger or unknown position",1540,7575
+WA,2019,"Heavy transport driver, passenger or unknown position",40,340
+WA,2019,Motorcyclist,886,5169
+WA,2019,Other or unknown,62,335
+WA,2019,Pedal cyclist,735,2243
+WA,2019,Pedestrian,227,1967
+WA,2019,Pick-up truck or van occupant,28,119
+WA,2020,Bus occupant,20,65
+WA,2020,"Car driver, passenger or unknown position",1498,8650
+WA,2020,"Heavy transport driver, passenger or unknown position",44,191
+WA,2020,Motorcyclist,949,5912
+WA,2020,Other or unknown,74,243
+WA,2020,Pedal cyclist,834,2464
+WA,2020,Pedestrian,183,1127
+WA,2020,Pick-up truck or van occupant,34,136
+WA,2021,Bus occupant,22,53
+WA,2021,"Car driver, passenger or unknown position",1579,9940
+WA,2021,"Heavy transport driver, passenger or unknown position",47,163
+WA,2021,Motorcyclist,882,6581
+WA,2021,Other or unknown,71,470
+WA,2021,Pedal cyclist,704,3024
+WA,2021,Pedestrian,220,1803
+WA,2021,Pick-up truck or van occupant,43,254
