@@ -150,9 +150,11 @@ The cleaned national input used for the core analysis contains 82,954 rows, repr
 
 Python is used to generate supplementary national aggregations for the website.
 
-The supplementary processing script is:
+The supplementary processing script is maintained in the separate `web` branch at:
 
-`/scripts/build_extra_datasets.py`
+`web/scripts/build_extra_datasets.py`
+
+Switch to the `web` branch to access the website source code and this script.
 
 It produces:
 
@@ -214,16 +216,18 @@ These findings demonstrate why hospitalisation volume alone is insufficient to d
 
 ## 7. Repository Structure
 
-The repository is organised into the following main directories:
+The `main` branch contains the project's academic deliverables, analytical datasets and KNIME workflow. The interactive website source code is maintained separately in the `web` branch.
 
 ```text
 Vulnerable-Road-Users-Project_COS30045_Team-H-M/
 │
-├── css/
-│   └── Website stylesheets
-│
 ├── data/
 │   ├── geo/
+│   ├── .gitignore
+│   ├── ABS_Population_2011_2021.csv
+│   ├── First-Nations-hospitalised-injuries-2023.xlsx
+│   ├── hospitalisation_injury_publication_sep2023.xlsx
+│   ├── hospitalised-injury-data-dictionary-september-2023.pdf
 │   ├── q1_temporal_trends.csv
 │   ├── q2_demographics.csv
 │   ├── q2_population_based_hospitalisation_rate.csv
@@ -234,55 +238,60 @@ Vulnerable-Road-Users-Project_COS30045_Team-H-M/
 │   ├── q7_state.csv
 │   ├── q8_age_severity.csv
 │   ├── q9_state_population.csv
-│   ├── ABS_Population_2011_2021.csv
-│   └── Source datasets and data dictionary
+│   └── state-and-territory-hospitalisation-injury-publication-2023.xlsx
 │
 ├── docs/
-│   └── Project documentation and supporting materials
-│
-├── js/
-│   ├── data.js
-│   ├── data-extra.js
-│   ├── chart-trends.js
-│   ├── chart-demographics.js
-│   ├── chart-burden.js
-│   ├── chart-extra.js
-│   ├── chart-depth.js
-│   ├── explorer.js
-│   ├── frames.js
-│   ├── main.js
-│   └── Supporting JavaScript modules
+│   └── Final Visualisation Design Book and Stand-up presentation files
 │
 ├── knime/
 │   ├── Group12_TeamH_M_VRU_Final.knwf
 │   └── workflow_preview.png
 │
+└── README.md
+```
+
+### Website Source (`web` branch)
+
+The website is maintained in the separate `web` branch. It contains the front-end source code and supporting development files:
+
+```text
+web/
+├── css/
+├── data/
+├── development-notes/
+│   └── GENAI_PROMPTS.md
+├── js/
+├── knime/
 ├── scripts/
-│   ├── build_extra_datasets.py
-│   └── check_palette.py
-│
-├── .gitignore
 ├── README.md
 └── index.html
 ```
+
+The `web` branch is kept separate from `main` so the website implementation and its development notes remain distinct from the academic submission materials and KNIME documentation.
 
 ---
 
 ## 8. How to Run the Website Locally
 
-The website is a static front-end project.
+The website is a static front-end project maintained in the separate `web` branch. The `main` branch contains the academic submission materials and KNIME workflow, not the website's HTML, CSS and JavaScript source files.
 
-To run it locally:
+To run the website locally:
 
 1. Clone or download the repository.
 2. Open the project directory in a terminal.
-3. Start a local development server:
+3. Switch to the `web` branch:
+
+```bash
+git switch web
+```
+
+4. Start a local development server:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-4. Open the following address in a web browser:
+5. Open the following address in a web browser:
 
 ```text
 http://localhost:8000
@@ -312,7 +321,7 @@ To inspect the workflow:
 
 The workflow is provided to document the analytical process. Local file-system paths may need to be configured when the project is opened on another computer.
 
-The supplementary Python processing script is available in the `scripts/` directory.
+The supplementary Python processing script is maintained in the `scripts/` directory of the separate `web` branch.
 
 ---
 
